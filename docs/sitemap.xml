@@ -1,35 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://johnseverini.com/research.html</loc>
-    <lastmod>2026-11-26T06:13:32.005Z</lastmod>
+    <loc>https://johnseverini.com/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://johnseverini.com/index.html</loc>
-    <lastmod>2026-08-21T15:21:34.318Z</lastmod>
+    <loc>https://johnseverini.com/research.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://johnseverini.com/public-writing.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://johnseverini.com/data.html</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://johnseverini.com/cv.html</loc>
-    <lastmod>2026-12-08T20:36:45.733Z</lastmod>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://johnseverini.com/about.html</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://johnseverini.com/brownbag/index.html</loc>
     <lastmod>2026-03-12T13:47:13.595Z</lastmod>
-  </url>
-  <url>
-    <loc>https://johnseverini.com/about.html</loc>
-    <lastmod>2026-08-21T15:21:36.915Z</lastmod>
-  </url>
-  <url>
-    <loc>https://johnseverini.com/contact.html</loc>
-    <lastmod>2026-08-21T15:21:40.536Z</lastmod>
-  </url>
-  <url>
-    <loc>https://johnseverini.com/data.html</loc>
-    <lastmod>2026-02-23T18:21:08.663Z</lastmod>
-  </url>
-  <url>
-    <loc>https://johnseverini.com/public-writing.html</loc>
-    <lastmod>2026-07-01T01:02:40.332Z</lastmod>
   </url>
 </urlset>
