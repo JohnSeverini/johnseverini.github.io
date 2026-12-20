@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_entries.html" import jump, item %}
+{% block body %}
+{{ jump([("commentary", "Commentary", commentary | length), ("policy-reports", "Policy reports", policy_reports | length)]) }}
+    <section class="sect marked" id="commentary" style="--tone: var(--navy)">
+      <h2>Commentary</h2>
+      <div class="items">
+        {% for a in commentary %}
+        {{ item([("yr", a.date.year), ("venue", a.venue), ("when", a.date | fday)], a.title, a.url, meta=a.coauthors | with_, summary=a.summary, links=a | commentary_links, image=a.image, logo=a.logo) }}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="sect marked" id="policy-reports" style="--tone: var(--green)">
+      <h2>Policy reports</h2>
+      <div class="items">
+        {% for a in policy_reports %}
+        {{ item([("yr", a.date.year), ("venue", a.venue), ("when", a.date | fday)], a.title, a.url, meta=a.coauthors | with_, summary=a.summary, links=[("Report", a.url)], abstract=a.abstract, image=a.image, logo=a.logo) }}
+        {% endfor %}
+      </div>
+    </section>
+{% endblock %}

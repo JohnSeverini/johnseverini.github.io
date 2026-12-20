@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | t }}</title>
+<meta name="description" content="{{ page.description | attr }}">
+{% if noindex %}<meta name="robots" content="noindex">
+{% else %}<link rel="canonical" href="{{ canonical }}">
+{% endif %}<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.site_name }}">
+<meta property="og:title" content="{{ page.title | attr }}">
+<meta property="og:description" content="{{ page.description | attr }}">
+{% if not noindex %}<meta property="og:url" content="{{ canonical }}">
+{% endif %}<meta property="og:image" content="{{ site.base_url }}/images/{{ site.preview_image }}">
+<meta property="og:image:width" content="{{ preview_size[0] }}">
+<meta property="og:image:height" content="{{ preview_size[1] }}">
+<meta property="og:image:alt" content="{{ site.preview_alt | attr }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title | attr }}">
+<meta name="twitter:description" content="{{ page.description | attr }}">
+<meta name="twitter:image" content="{{ site.base_url }}/images/{{ site.preview_image }}">
+<meta name="twitter:image:alt" content="{{ site.preview_alt | attr }}">
+<meta name="twitter:creator" content="{{ site.twitter }}">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icon/js-red-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="images/icon/js-red-512.png">
+<link rel="apple-touch-icon" href="images/icon/js-red-180.png">
+<link rel="preload" href="fonts/newsreader-roman-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-roman-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{{ jsonld }}
+</script>
+</head>
+<body class="{{ 'home' if key == 'index' else 'sub' }}">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="in">
+    {% if key == 'index' %}<h1><a class="name" href="{{ home_href }}">{{ person.name | t }}</a></h1>{% else %}<a class="name" href="{{ home_href }}">{{ person.name | t }}</a>{% endif %}
+
+    <nav aria-label="Main">
+      {% for n in site.nav %}<a href="{{ n.page }}.html"{% if n.page == key %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor %}
+
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}
+  <div class="banner" style="--pos: {{ page.banner.pos }}{% if page.banner.pos_s %}; --pos-s: {{ page.banner.pos_s }}{% endif %}">
+    {{ picture(page.banner, "100vw", eager=True) }}
+  </div>
+  <div class="col">
+    <div class="head">
+      <div class="title">
+        <h1>{{ page.h1 | t }}</h1>
+        {% if page.sub %}<p>{{ page.sub | t }}</p>{% endif %}
+
+      </div>
+    </div>
+{% block body %}{% endblock %}
+  </div>
+{% endblock %}
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <div>
+      <h2>Contact</h2>
+      <p><a href="mailto:{{ person.email }}">{{ person.email }}</a></p>
+      <p class="dim">{{ person.office[0] | t }}<br>{{ person.institution | t }}<br>{{ person.office[2] | t }}</p>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <p class="links">
+        {% for k in site.profiles.footer %}<a href="{{ profiles[k] | attr }}">{{ site.profiles.labels[k] }}</a>
+        {% endfor %}
+
+      </p>
+    </div>
+    <div>
+      <h2>Curriculum vitae</h2>
+      <p><a href="cv.html">Read online</a></p>
+      <p><a href="files/{{ site.cv_pdf_name }}">Download PDF</a></p>
+    </div>
+    {% if credits %}<div class="credits">
+      <h2>Image credit{{ 's' if credits | length > 1 else '' }}</h2>
+      <ul>
+        {% for c, kind in credits %}<li{% if kind == 'margin' %} class="for-margin"{% endif %}>{{ c }}</li>
+        {% endfor %}
+
+      </ul>
+    </div>{% endif %}
+
+  </div>
+</footer>
+
+</body>
+</html>

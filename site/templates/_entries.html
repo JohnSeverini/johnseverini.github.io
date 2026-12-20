@@ -1,0 +1,33 @@
+{# The pieces the Research and Writing pages share: the index row, a section, and one entry. #}
+
+{% macro jump(entries) %}
+    <nav class="jump" aria-label="On this page">{% for sid, label, n in entries %}<a href="#{{ sid }}">{{ label }}{% if n %}<span class="n">{{ n }}</span>{% endif %}</a>{% endfor %}</nav>
+{% endmacro %}
+
+{% macro item(side, title, url="", meta="", summary="", links=[], abstract="", image="", cover="", logo="") %}
+        <article class="item">
+          <div class="side">
+            {% if cover and exists(cover) %}{{ thumb(cover, "cover") }}
+            {% elif image and exists(image) %}{{ thumb(image, "") }}
+            {% elif logo and exists(logo) %}{{ thumb(logo, "logo") }}
+            {% endif %}
+            {% for cls, text in side if text %}<span class="{{ cls }}">{{ text | t }}</span>
+            {% endfor %}
+
+          </div>
+          <div class="main">
+            <h3>{% if url %}<a href="{{ url | attr }}">{{ title | t }}</a>{% else %}{{ title | t }}{% endif %}</h3>
+            {% if meta %}<p class="m">{{ meta }}</p>{% endif %}
+
+            {% if summary %}<p class="sum">{{ summary | t }}</p>{% endif %}
+
+            {% if links %}<div class="links">{% for label, href in links %}<a class="lk" href="{{ href | attr }}">{{ label | t }}</a>{% endfor %}</div>{% endif %}
+
+            {% if abstract %}<details>
+              <summary>Abstract</summary>
+              <p>{{ abstract | t }}</p>
+            </details>{% endif %}
+
+          </div>
+        </article>
+{% endmacro %}

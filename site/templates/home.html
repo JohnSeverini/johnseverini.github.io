@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block main %}
+  <section class="hero" style="--pos: {{ page.hero.pos }}" aria-label="Introduction">
+    {{ picture(page.hero, "100vw", eager=True) }}
+    <div class="in">
+      <div class="panel">
+        <p class="lead">{{ home_intro.lead | md }}</p>
+        <p class="mid">{{ home_intro.mid | md }}</p>
+        <p class="fine">{{ home_intro.fine | md }}</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {% if page.show_dissertation %}
+    <section class="thesis" aria-label="Dissertation">
+      <p class="where">Dissertation &middot; Expected {{ person.phd_expected }}</p>
+      <h2><a href="research.html#dissertation">{{ phd.dissertation | replace(" – ", "–") | t }}</a></h2>
+      <p class="q">{{ phd.dissertation_abstract | first_sentence | t }}</p>
+    </section>
+    {% endif %}
+
+    <div class="sec-head first">
+      <h2>Selected research</h2>
+      <a href="research.html">All research &rarr;</a>
+    </div>
+
+    <div class="plates">
+      {% for a in articles if a.image and a.summary %}
+      <article class="plate" style="--tone: var(--{{ a.tone or 'navy' }}); --pos: {{ page.plate_pos.get(a.image, '50% 50%') }}">
+        <div class="pic">
+          {{ picture({"image": a.image, "alt": page.plate_alt.get(a.image, "")}, "(min-width: 60rem) 56vw, (min-width: 40rem) 48vw, 100vw", credit=True) }}
+        </div>
+        <div class="text">
+          <p class="where">{{ a.venue | t }} &middot; {{ a.year }}</p>
+          <h3>{% if a.url %}<a href="{{ a.url | attr }}">{{ a.title | t }}</a>{% else %}{{ a.title | t }}{% endif %}</h3>
+          {% if a.coauthors %}<p class="with">{{ a.coauthors | with_ }}</p>{% endif %}
+
+          <p class="sum">{{ a.summary | t }}</p>
+          {% if a.related %}<p class="more"><a href="{{ a.related.href }}">{{ a.related.label | t }}</a></p>{% endif %}
+
+        </div>
+      </article>
+      {% endfor %}
+
+    </div>
+
+    <div class="lists">
+      <section>
+        <div class="sec-head"><h2>Working papers</h2></div>
+        <ul class="rows">
+          {# a title links to the Research page only when that page says more about it #}
+          {% for w in working_papers %}<li>{% if w.abstract or w.preprints %}<a class="t" href="research.html#working-papers">{{ w.title | t }}</a>{% else %}<span class="t">{{ w.title | t }}</span>{% endif %}{% set bits = [w.coauthors | with_, (w.status | sentence) if w.status else ""] | select | list %}{% if bits %}<p class="m">{{ bits | join(" &middot; ") }}</p>{% endif %}</li>
+          {% endfor %}
+
+        </ul>
+      </section>
+      <section>
+        <div class="sec-head"><h2>In progress</h2></div>
+        <ul class="rows">
+          {% for w in works_in_progress %}<li><span class="t">{{ w.title | t }}</span></li>
+          {% endfor %}
+
+        </ul>
+      </section>
+      <section>
+        <div class="sec-head"><h2>Public writing</h2><a href="public-writing.html">All writing &rarr;</a></div>
+        <ul class="rows">
+          {% for c in commentary[:4] %}<li>{% if c.url %}<a class="t" href="{{ c.url | attr }}">{{ c.title | t }}</a>{% else %}<span class="t">{{ c.title | t }}</span>{% endif %}<p class="m">{% if c.coauthors %}{{ c.coauthors | with_ }} &middot; {% endif %}<i>{{ c.venue | t }}</i> &middot; <span class="nb">{{ c.date | fdate }}</span></p></li>
+          {% endfor %}
+
+        </ul>
+      </section>
+    </div>
+  </div>
+{% endblock %}

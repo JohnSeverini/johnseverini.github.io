@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block body %}
+    <div class="about">
+      <figure>
+        {{ picture({"image": site.portrait, "alt": person.name}, "(min-width: 40rem) 19rem, 16rem", lazy=False) }}
+      </figure>
+      <div class="prose">
+        {% for para in about_intro %}<p>{{ para | md }}</p>
+        {% endfor %}
+
+        <div class="btns">
+          <a class="btn" href="research.html">Research</a>
+          <a class="btn" href="cv.html">Curriculum vitae</a>
+          <a class="btn fill" href="mailto:{{ person.email }}">Email me</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="sect" id="roles">
+      <h2>Current roles</h2>
+      <ul class="cv">
+        {% for p in positions %}<li><b>{{ p.institution | t }}</b>, {% if p.url %}<a href="{{ p.url | attr }}">{{ p.unit | t }}</a>{% else %}{{ p.unit | t }}{% endif %}<p class="m">{{ p.title | t }} &middot; {{ p.years | years }}</p>{% if p.grant_note %}<p class="m">{{ p.grant_note }}</p>{% endif %}</li>
+        {% endfor %}
+        {% for f in fellowships if f.about %}{% set parts = f.name.split(", ", 1) %}<li><b>{{ parts[0] | t }}</b>{% if parts | length > 1 %}, {% if f.url %}<a href="{{ f.url | attr }}">{{ parts[1] | t }}</a>{% else %}{{ parts[1] | t }}{% endif %}{% endif %}<p class="m">{{ f.years | years }}</p></li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect" id="teaching">
+      <h2>Teaching</h2>
+      <ul class="cv">
+        {% for line, note in teaching_about %}<li>{{ line }}<p class="m">{{ note }}</p></li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect" id="contact">
+      <h2>Contact</h2>
+      <ul class="cv">
+        <li><a href="mailto:{{ person.email }}">{{ person.email }}</a><p class="m">Email</p></li>
+        <li>{{ person.office[0] }}, {{ person.department }}, {{ person.office[1] }}, {{ person.office[2] }}<p class="m">Office</p></li>
+        <li><a href="{{ profiles.georgetown360 | attr }}">Georgetown360 profile</a><p class="m">University directory</p></li>
+      </ul>
+    </section>
+{% endblock %}

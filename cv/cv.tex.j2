@@ -1,0 +1,302 @@
+<# The CV. build_cv.py fills this from content/content.yaml and compiles it.
+   The layout is John's own, taken from his Overleaf project (kept in overleaf-original/).
+   In this file << >> prints a value and <% %> holds a loop or a condition. The filter |x makes text
+   safe for LaTeX and |u does the same for a web address. #>
+\documentclass[margin,line,pifont,palatino,courier,10pt]{res}
+% The options above are for the class alone. Later packages must not read them, or geometry stops on "margin".
+\makeatletter\def\@classoptionslist{}\makeatother
+
+\usepackage{pifont}
+\usepackage[dvipsnames, svgnames]{xcolor}
+\definecolor{sectiontitles}{rgb}{0.5, 0.05, 0.05}
+\usepackage[colorlinks = true,
+        urlcolor  = DarkBlue]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage{etaremune}
+\renewcommand{\labelenumi}{[\theenumi]}
+
+\usepackage[top=0.75in, bottom=0.75in, left=0.75in, right=2in]{geometry}
+
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{academicons}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\newcommand{\Xlogo}{$\mathbb{X}$}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhf{}
+\rfoot{{\footnotesize \thepage}}
+% Lets a long title break onto the next line by itself, without running into the margin.
+\emergencystretch=2em
+
+\newenvironment{list1}{
+  \begin{list}{\ding{113}}{%
+      \setlength{\itemsep}{0in}
+      \setlength{\parsep}{0in} \setlength{\parskip}{0in}
+      \setlength{\topsep}{0in} \setlength{\partopsep}{0in}
+      \setlength{\leftmargin}{0.17in}}}{\end{list}}
+\newenvironment{list2}{
+  \begin{list}{$\bullet$}{%
+      \setlength{\itemsep}{0in}
+      \setlength{\parsep}{0in} \setlength{\parskip}{0in}
+      \setlength{\topsep}{0in} \setlength{\partopsep}{0in}
+      \setlength{\leftmargin}{0.2in}}}{\end{list}}
+
+\begin{document}
+
+\name{\huge{<< person.name | x >>} \vspace*{.1in}}
+\title{firstlast_cv}
+\begin{resume}
+
+\section{\sc \textcolor{sectiontitles}{Contact Information}}
+
+\vspace{.05in}
+\begin{tabular}{@{}p{2.75in}p{2in}}
+<< person.institution | x >>               &
+\href{<< site_url | u >>}{<< site_label | x >>}        \\
+<< person.office[0] | x >>      &
+\href{mailto:<< person.email >>}{<< person.email | x >>}    \\
+<< person.department | x >>            & \href{<< profiles.google_scholar | u >>}{\faGraduationCap} \href{<< profiles.orcid | u >>}{\faOrcid}  \href{<< profiles.github | u >>}{\faGithub} \href{<< profiles.x | u >>}{\Xlogo} \href{<< profiles.linkedin | u >>}{\faLinkedin}
+\\
+<< person.office[1] | x >>            & \\
+<< person.office[2] | x >>                 & \\
+
+\end{tabular}
+
+\vspace*{.1in}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Academic Positions}}
+<% for p in positions %>
+
+{\bf << p.institution | x >>}
+\vspace*{.025in}
+    \begin{list1}
+    \item[] <% if p.url %>\href{<< p.url | u >>}{\textit{<< p.unit | x >>}}<% else %>\textit{<< p.unit | x >>}<% endif %>
+
+    \vspace*{.025in}
+        \begin{list2}
+        \item[] << p.title | x >>, << p.years | x >>
+        \end{list2}
+    \end{list1}
+<% endfor %>
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Education}}
+<% for e in education %>
+<% if not loop.first %>
+
+\vspace*{-.1in}
+<% endif %>
+
+{\bf << e.institution | x >>}
+\vspace*{.025in}
+    \begin{list1}
+    \item[] << e.degree | x >>, << e.year | x >>
+<% if e.dissertation %>
+        \begin{list2}
+        \item[] Dissertation: \textit{<< e.dissertation | x >>}
+        \item[] Committee: << e.committee | x >>
+        \end{list2}
+<% endif %>
+    \end{list1}
+<% endfor %>
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Peer-Reviewed Articles}}
+
+\begin{enumerate}
+<% for a in articles %>
+<% if not loop.first %>
+
+    \vspace*{.1in}
+<% endif %>
+
+    \item[<< loop.revindex >>.] <% if a.cv_url or a.url %>\href{<< (a.cv_url or a.url) | u >>}{\textbf{<< a.title | x >>}}<% else %>\textbf{<< a.title | x >>}<% endif %><< a.coauthors | with_paren >>. \textit{<< a.venue | x >>}<% if a.citation %>, << a.citation | x >><% endif %>. << a.year >>.
+<% endfor %>
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Working \\ Papers}}
+
+\begin{itemize}[leftmargin=*, itemsep=4pt]
+<% for a in working_papers %>
+
+\item[]``<< a.title | x >>''<< a.coauthors | with_paren >><% if a.status %> (<< a.status | x >>)<% endif %>
+
+<% set pp = a | preprints %><% if pp %>
+
+    \hspace{.3in} -- Preprint available on <% for label, href in pp %>\href{<< href | u >>}{<< label >>}<% if not loop.last %> / <% endif %><% endfor %>
+
+<% endif %>
+<% endfor %>
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Works in Progress}}
+
+\begin{itemize}[leftmargin=*, itemsep=4pt]
+<% for a in works_in_progress %>
+
+\item[]``<< a.title | x >>''
+<% endfor %>
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Public \\ Writing}}
+
+{\bf Commentary}
+\vspace*{.05in}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+<% for a in commentary %>
+
+\item[] <% if a.url %>\href{<< a.url | u >>}{<< a.title | x >>}<% else %><< a.title | x >><% endif %><< a.coauthors | with_paren >>. \\ \textit{<< a.venue | x >>}. << a.date | fdate >>.
+<% if a.note %>
+
+\hspace{.3in}-- << a | note >>.
+<% endif %>
+<% endfor %>
+\end{itemize}
+
+{\bf Policy Reports}
+\vspace*{.05in}
+\begin{itemize}[leftmargin=*, itemsep=4pt]
+<% for a in policy_reports %>
+
+\item[] <% if a.url %>\href{<< a.url | u >>}{<< a.title | x >>}<% else %><< a.title | x >><% endif %><< a.coauthors | with_paren >>. \textit{<< a.venue | x >>}. << a.date | fdate >>.
+<% endfor %>
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Grants}}
+
+\begin{itemize}[leftmargin=*]
+<% for g in grants %>
+
+\item[]<% if g.url %>\href{<< g.url | u >>}{<< g.funder | x >>}<% else %><< g.funder | x >><% endif %>. ``<< g.project | x >>''<< g.with | with_paren >> (<< g.amount | x >>), << g.years | x >>.
+<% endfor %>
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Fellowships}}
+
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+% A programme's name is not split with a hyphen at the end of a line.
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+<% for f in fellowships %>
+<% set parts = f.name.split(", ", 1) %>
+
+\item[] <% if f.url and parts | length > 1 %><< parts[0] | x >>, \href{<< f.url | u >>}{<< parts[1] | x >>}<% else %><< f.name | x >><% endif %>, << f.years | x >>
+<% endfor %>
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Honors \\ \& Awards}}
+
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+<% for a in awards %>
+
+\item[] << a.name | x >><% if a.amount %> (<< a.amount | x >>)<% endif %>, << a.year >>
+<% endfor %>
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Invited Talks \\ \& Conferences}}
+<% for year, venues in talks | dictsort(reverse=true) %>
+<% if not loop.first %>
+
+\vspace*{-.1in}
+<% endif %>
+
+{\bf << year >>}
+\vspace*{.025in}
+\begin{itemize}[leftmargin=*, itemsep=-3pt]
+<% for v in venues %>
+    \item[] << v | x >>
+<% endfor %>
+\end{itemize}
+<% endfor %>
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Teaching}}
+
+{\bf << teaching.institution | x >>}
+<% for year, courses in teaching_by_year %>
+\vspace*{.05in}
+    \begin{list1}
+    \item[] \textbf{<< year >>}
+    \vspace*{.025in}
+        \begin{list2}
+<% for code, name, ta in courses %>
+        \item[] <% if code %><< code | x >> -- <% endif %>\textit{<< name | x >>}<% if ta %> (TA)<% endif %>
+
+<% endfor %>
+        \end{list2}
+    \end{list1}
+<% endfor %>
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Datasets}}
+<% for ds in datasets %>
+
+\href{<< (site_url ~ "data.html#" ~ ds.id) | u >>}{<< ds.name | x >>}
+\begin{itemize}
+    \item[] << (ds.cv_line or ds.lead) | x >>
+\end{itemize}
+<% endfor %>
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Service}}
+
+{\bf << person.institution | x >>}
+
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+<% for s in service %>
+
+\item[]<< s.role | under_institution | x >>, << s.years | x >>
+<% endfor %>
+
+\end{itemize}
+
+{\bf Referee}
+
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+
+\item[]\textit{<< referee | join(", ") | x >>}
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Other \\ Research Experience}}
+<% for e in experience %>
+
+{\bf << e.institution | x >>}
+\vspace*{.025in}
+    \begin{list1}
+    \item[] \textit{<< e.unit | x >>}
+    \begin{itemize}
+<% for r in e.roles %>
+        \item[] << r.title | x >>, << r.years | x >>
+<% endfor %>
+    \end{itemize}
+\end{list1}
+<% endfor %>
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\sc \textcolor{sectiontitles}{Skills}}
+
+<% for s in skills %><< s | x | replace("LaTeX", "\\LaTeX") >><% if not loop.last %> \\
+<% endif %><% endfor %>
+
+
+\end{resume}
+\end{document}

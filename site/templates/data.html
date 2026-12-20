@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_entries.html" import jump %}
+{% block body %}
+{# with more than one dataset, a row of links to each #}
+{% if datasets | length > 1 %}{% set entries = [] %}{% for ds in datasets %}{% set _ = entries.append((ds.id, (ds.short_name or ds.name) | t, 0)) %}{% endfor %}{{ jump(entries) }}{% endif %}
+    {% for ds in datasets %}
+    <section class="dataset" id="{{ ds.id }}">
+      <h2 class="ds-name">{{ (ds.short_name or ds.name) | t }}</h2>
+      {% if ds.tagline %}<p class="ds-tag">{{ ds.tagline | t }}</p>{% endif %}
+
+      {% if ds.lead %}<p class="standfirst">{{ ds.lead | t }}</p>{% endif %}
+
+      {% if ds.figures %}
+      <section class="sect">
+        <h3>At a glance</h3>
+        <div class="figures">
+          {% for f in ds.figures %}<div><b>{{ f.n | t }}</b><span>{{ f.label | t }}</span></div>
+          {% endfor %}
+
+        </div>
+      </section>
+      {% endif %}
+
+      <section class="sect">
+        <h3>Get the data</h3>
+        <div>
+          {% if ds.availability %}<p>{{ ds.availability | t }}</p>{% endif %}
+
+          <div class="btns">
+            <a class="btn fill" href="{{ ds.url | attr }}">{{ (ds.repository or "Get the data") | t }}</a>
+            {% if ds.article_url %}<a class="btn" href="{{ ds.article_url | attr }}">Read the article</a>{% endif %}
+
+          </div>
+        </div>
+      </section>
+
+      {% if ds.description %}
+      <section class="sect">
+        <h3>About the data</h3>
+        <div class="prose">
+          {% for para in ds.description %}<p>{{ para | md }}</p>
+          {% endfor %}
+
+        </div>
+      </section>
+      {% endif %}
+
+    </section>
+    {% endfor %}
+{% endblock %}

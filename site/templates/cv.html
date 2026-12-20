@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block body %}
+    <div class="under">
+      <p class="m">{{ person.name | t }} &middot; {{ person.department | t }}, {{ person.institution | t }} &middot; <a href="mailto:{{ person.email }}">{{ person.email }}</a></p>
+      <a class="btn fill" href="files/{{ site.cv_pdf_name }}">Download PDF</a>
+    </div>
+
+    <section class="sect">
+      <h2>Academic positions</h2>
+      <ul class="cv">
+        {% for p in positions %}<li><b>{{ p.institution | t }}</b>, {% if p.url %}<a href="{{ p.url | attr }}">{{ p.unit | t }}</a>{% else %}{{ p.unit | t }}{% endif %}<p class="m">{{ p.title | t }} &middot; {{ p.years | years }}</p></li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect">
+      <h2>Education</h2>
+      <ul class="cv">
+        {% for e in education %}<li><b>{{ e.institution | t }}</b>. {{ e.degree | t }}, {{ e.year | string | replace("(Expected)", "(expected)") }}{% if e.dissertation %}
+
+          <p class="m">Dissertation: <i>{{ e.dissertation | years }}</i></p>
+          <p class="m">Committee: {{ e.committee | t }}</p>{% endif %}</li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect">
+      <h2>Peer-reviewed articles</h2>
+      <ul class="cv">
+        {% for a in articles %}<li>{% if a.url %}<a href="{{ a.url | attr }}"><b>{{ a.title | t }}</b></a>{% else %}<b>{{ a.title | t }}</b>{% endif %}{{ a.coauthors | with_paren }}. <i>{{ a.venue | t }}</i>{% if a.citation %}, {{ a.citation | t }}{% endif %}. {{ a.year }}.{% set pp = a | preprint_links %}{% if pp %}
+
+          <p class="m">Preprint on {% for label, href in pp %}<a href="{{ href | attr }}">{{ label }}</a>{% if not loop.last %} / {% endif %}{% endfor %}</p>{% endif %}</li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect">
+      <h2>Working papers</h2>
+      <ul class="cv">
+        {% for a in working_papers %}<li>&ldquo;{{ a.title | t }}&rdquo;{{ a.coauthors | with_paren }}{% if a.status %}. {{ a.status | sentence }}.{% endif %}{% set pp = a | preprint_links %}{% if pp %}
+
+          <p class="m">Preprint on {% for label, href in pp %}<a href="{{ href | attr }}">{{ label }}</a>{% if not loop.last %} / {% endif %}{% endfor %}</p>{% endif %}</li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect">
+      <h2>Works in progress</h2>
+      <ul class="cv">
+        {% for a in works_in_progress %}<li>&ldquo;{{ a.title | t }}&rdquo;</li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    {% for heading, entries in [("Commentary", commentary), ("Policy reports", policy_reports)] %}
+    <section class="sect">
+      <h2>{{ heading }}</h2>
+      <ul class="cv">
+        {% for a in entries %}<li>{% if a.url %}<a href="{{ a.url | attr }}">{{ a.title | t }}</a>{% else %}{{ a.title | t }}{% endif %}{{ a.coauthors | with_paren }}. <i>{{ a.venue | t }}</i>. {{ a.date | fdate }}.{% if a.note and a.note_url %}
+
+          <p class="m"><a href="{{ a.note_url | attr }}">{{ a.note.split(" ")[0] }}</a> {{ a.note.split(" ")[1:] | join(" ") | t }}</p>{% endif %}</li>
+        {% endfor %}
+
+      </ul>
+    </section>
+    {% endfor %}
+
+    <section class="sect">
+      <h2>Grants</h2>
+      <ul class="cv">
+        {% for g in grants %}{% set f = g.funder.split(", ", 1) %}<li><b>{{ f[0] | t }}</b>{% if f | length > 1 %}, {{ f[1] | t }}{% endif %}. &ldquo;{% if g.url %}<a href="{{ g.url | attr }}">{{ g.project | t }}</a>{% else %}{{ g.project | t }}{% endif %}&rdquo;{{ g.with | with_paren }}.
+          <p class="m">{{ g.amount }} &middot; {{ g.years | years }}</p></li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect">
+      <h2>Fellowships</h2>
+      <ul class="cv">
+        {% for f in fellowships %}<li>{% if f.url %}<a href="{{ f.url | attr }}">{{ f.name | t }}</a>{% else %}{{ f.name | t }}{% endif %}<p class="m">{{ f.years | years }}</p></li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect">
+      <h2>Honors and awards</h2>
+      <ul class="cv">
+        {% for a in awards %}<li>{{ a.name | t }}<p class="m">{% if a.amount %}{{ a.amount | t }} &middot; {% endif %}{{ a.year }}</p></li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect">
+      <h2>Invited talks and conferences</h2>
+      <ul class="cv">
+        {% for year, venues in talks | dictsort(reverse=true) %}<li><b>{{ year }}</b><p class="m">{% for v in venues %}{{ v | lower_note | t }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p></li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect">
+      <h2>Teaching</h2>
+      <ul class="cv">
+        {% for year, courses, note in teaching_years %}<li><b>{{ year }}</b>. {% for code, name in courses %}{% if code %}{{ code | t }}{{ ":" if code == "Seminar" else "," }} {% endif %}<i>{{ name | t }}</i>{% if not loop.last %}. {% endif %}{% endfor %}<p class="m">{{ note }}</p></li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect">
+      <h2>Datasets</h2>
+      <ul class="cv">
+        {% for ds in datasets %}<li><a href="data.html#{{ ds.id }}"><b>{{ ds.name | t }}</b></a>{% if ds.cv_line or ds.lead %}
+
+          <p class="m">{{ (ds.cv_line or ds.lead) | t }}</p>{% endif %}</li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect">
+      <h2>Service</h2>
+      <ul class="cv">
+        {% for s in service %}<li>{{ s.role | t }}<p class="m">{{ s.years | years }}</p></li>
+        {% endfor %}
+
+        <li>Referee<p class="m">{% for j in referee %}<i>{{ j | t }}</i>{% if not loop.last %}, {% endif %}{% endfor %}</p></li>
+      </ul>
+    </section>
+
+    <section class="sect">
+      <h2>Other research experience</h2>
+      <ul class="cv">
+        {% for x in experience %}<li><b>{{ x.institution | t }}</b>, {{ x.unit | t }}<p class="m">{% for r in x.roles %}{{ r.title | t }} &middot; {{ r.years | years }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p></li>
+        {% endfor %}
+
+      </ul>
+    </section>
+
+    <section class="sect">
+      <h2>Skills</h2>
+      <ul class="cv tight">
+        {% for s in skills %}<li>{{ s | t }}</li>
+        {% endfor %}
+
+      </ul>
+    </section>
+{% endblock %}

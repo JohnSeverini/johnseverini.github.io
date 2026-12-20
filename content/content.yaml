@@ -1,0 +1,564 @@
+# content.yaml
+# Everything the website and the PDF CV say: the homepage text, publications, CV entries,
+# profiles and image credits. site/build.py builds the site from this file, and cv/build_cv.py
+# builds the CV. To change either, edit this file and run the builds again. See README.md.
+
+person:
+  name: John Severini
+  role: PhD Candidate
+  department: Department of Government
+  institution: Georgetown University
+  phd_expected: 2027
+  location: Washington, DC
+  email: jcs386@georgetown.edu
+  office:
+    - Intercultural Center (ICC) 681
+    - 37th and O Streets, N.W.
+    - Washington DC 20007
+  # Used in the descriptions search engines show.
+  fields: [International Relations, Political Theory, Political Methodology]
+
+# The text of the red panel on the homepage. It is John's homepage text from the earlier site with
+# two changes he approved: "I'll also be" became "I am also", and "Department" is capitalised.
+# In these texts, asterisks mark italics and [words](address) makes a link.
+home_intro:
+  lead: "I'm John Severini, a PhD candidate at Georgetown University's Department of Government and a co-founder of Georgetown's [Initiative on Artificial Intelligence and Democratic Citizenship](https://aidc.georgetown.edu/). I am also a Hans J. Morgenthau Fellow at the University of Notre Dame for the 2026–27 academic year."
+  mid: "My research primarily centers on technology, military effectiveness, and the relationship between the state and the private sector. In addition, I write about political methodology, specifically focusing on mixed methods integration and the growing role of AI as a tool in social science."
+  fine: "My academic work has been published at *International Security*, *Security Studies*, and *Oxford Intersections: AI in Society*. I've also written essays and commentary for venues like *Lawfare*, *War on the Rocks*, and *Palladium Magazine*."
+
+# The paragraphs beside the portrait on the About page. After the first, they are John's own
+# from the earlier site, with the name of Columbia's school corrected to "Public Affairs".
+about_intro:
+  - "I am a PhD candidate in Georgetown University's Department of Government."
+  - "Before joining Georgetown, I worked for Columbia University's [Saltzman Institute of War and Peace Studies (SIWPS)](https://www.siwps.org/) as well as for the [Center for Strategic and International Studies (CSIS)](https://www.csis.org/)."
+  - "I graduated with a BA in Political Science and Linguistics from The Ohio State University and an MPA in International Security Policy from Columbia's School of International and Public Affairs (SIPA)."
+  - "I currently reside in Washington, DC."
+
+positions:
+  - institution: Georgetown University
+    unit: Initiative on Artificial Intelligence and Democratic Citizenship (AIDC)
+    title: Co-Director
+    years: 2025 – Present
+    url: https://aidc.georgetown.edu/
+  - institution: University of Notre Dame
+    unit: O'Brien Notre Dame International Security Center (ONDISC)
+    title: Hans J. Morgenthau Fellow
+    url: https://ondisc.nd.edu/
+    years: 2026 – 2027
+
+education:
+  - institution: Georgetown University
+    degree: Ph.D., Government
+    year: 2027 (Expected)
+    dissertation: "Wealth into Power: War, Private Enterprise, and the European State, 1650 – 1815"
+    committee: Daniel Nexon (chair), Kathleen McNamara, Abraham Newman
+    # The prospectus abstract, as John supplied it on 2026-12-19. Use it verbatim.
+    dissertation_abstract: >
+      Why did the same states that monopolized the use of military force never
+      monopolize the production of its means? For centuries, states of every
+      regime type have bought their weapons, ships, and supplies from private
+      industry, even as recruitment and command came under exclusive state
+      control. I argue that this came about because states could command
+      soldiers but could only induce invention and capital investment over the
+      long run. As changing technology steadily raised the share of military
+      power that had to be induced rather than compelled, states that could
+      successfully contract with the private sector converted private wealth
+      directly into military power, while states that could not fell back on
+      arsenals, requisition, and imports. Whether a state could induce turned
+      on three things: its credibility as a payer, the durability of the
+      organizations it contracted with, and the reliability and scale of its
+      demand. Whether an input had to be induced at all turned on how many
+      buyers it had beyond the state, which also set how far the transnational
+      market for war reached. My dissertation tests this argument through a
+      cross-state map of military sourcing within the European system between
+      1650 and 1815; a comparison of England and the Dutch Republic at war; and
+      a within-state study of British procurement over the French Revolutionary
+      and Napoleonic Wars. The modern state’s eventual monopoly on violence, I
+      contend, was matched by a monopsony on violence. Both continue to
+      structure how states acquire coercive power today.
+  - institution: Columbia University
+    degree: M.P.A., International Security Policy
+    year: 2021
+  - institution: The Ohio State University
+    degree: B.A., Political Science and Linguistics
+    year: 2016
+
+articles:
+  - title: "Technology, Behavior, and Effectiveness in Naval Warfare: The Battles of Savo Island and Cape Saint George"
+    coauthors: [Stephen Biddle]
+    venue: International Security
+    citation: "50 (3): 156-191"
+    year: 2026
+    url: https://direct.mit.edu/isec/article/50/3/156/135680/Technology-Behavior-and-Effectiveness-in-Naval
+    image: charles-ausburne-1943.jpg
+    cover: covers/international-security-50-3.jpg
+    tone: navy
+    summary: >
+      U.S. forces held significant material and technological advantages in
+      both battles, yet suffered a catastrophic defeat at Savo Island and
+      achieved a lopsided victory at Cape Saint George. The decisive difference
+      lay in commanders' behavioral choices, organizational structure, and crew
+      proficiency in using technology under stress.
+    abstract: >
+      What explains success and failure in naval warfare? Most political
+      science research on military effectiveness focuses on land combat, often
+      overlooking how behavior shapes outcomes at sea. This article uses a
+      paired comparison of two World War II naval battles—Savo Island and Cape
+      Saint George—to examine how material and nonmaterial factors interact in
+      maritime conflict. In both battles, U.S. forces held significant material
+      and technological advantages, yet they suffered a catastrophic defeat in
+      the former and achieved a lopsided victory in the latter. The decisive
+      difference, we argue, lay in commanders' behavioral choices,
+      organizational structure, and crew proficiency in using technology under
+      stress. Using case study comparison and counterfactual analysis, we
+      demonstrate how similar material conditions produced dramatically
+      different outcomes as a result of variation in nonmaterial performance.
+      These findings suggest that naval combat is more sensitive to human
+      factors than prevailing materialist assessments acknowledge. As
+      U.S.-China competition intensifies in the Western Pacific, our analysis
+      calls for greater attention to training, leadership, and doctrine when
+      evaluating the implications of China's growing material power. Naval
+      warfare is a deeply social process, and understanding its outcomes
+      requires integrating human behavior with technological and material
+      analysis.
+  - title: "Making AI Inevitable: Historical Perspective and the Problems of Predicting Long-Term Technological Change"
+    coauthors: [Mark Fisher]
+    venue: "Oxford Intersections: AI in Society"
+    year: 2025
+    url: https://academic.oup.com/edited-volume/59762/chapter-abstract/508607722
+    cv_url: https://arxiv.org/abs/2508.16692          # the link the PDF CV uses for this title
+    image: jevons-coal-question-detail.jpg
+    cover: covers/oxford-intersections-ai-in-society.jpg
+    tone: ochre
+    summary: >
+      This article demonstrates the extent to which prominent debates about the
+      future of AI are best understood as subjective, philosophical
+      disagreements over the history and future of technological change rather
+      than as objective, material disagreements over the technologies
+      themselves.
+    preprints:
+      arxiv: https://arxiv.org/abs/2508.16692
+      ssrn: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5404686
+    abstract: >
+      This article demonstrates the extent to which prominent debates about the
+      future of AI are best understood as subjective, philosophical
+      disagreements over the history and future of technological change rather
+      than as objective, material disagreements over the technologies
+      themselves. It focuses on the deep disagreements over whether artificial
+      general intelligence (AGI) will prove transformative for human society—a
+      question that is analytically prior to that of whether this
+      transformative effect will help or harm humanity. The article begins by
+      distinguishing two fundamental camps in this debate. The first of these
+      can be identified as "transformationalists," who argue that continued AI
+      development will inevitably have a profound effect on society. Opposed to
+      them are "skeptics," a more eclectic group united by their disbelief that
+      AI can or will live up to such high expectations. Each camp admits
+      further "strong" and "weak" variants depending on their tolerance for
+      epistemic risk. These stylized contrasts help identify a set of
+      fundamental questions that shape the camps' respective interpretations of
+      the future of AI. Three questions in particular are focused on: the
+      possibility of nonbiological intelligence, the appropriate time frame of
+      technological predictions, and the assumed trajectory of technological
+      development. In highlighting these specific points of nontechnical
+      disagreement, this article demonstrates the wide range of different
+      arguments used to justify either the transformationalist or skeptical
+      position. At the same time, it highlights the strong argumentative burden
+      of the transformationalist position, the way that belief in this position
+      creates competitive pressures to achieve first-mover advantage, and the
+      need to widen the concept of "expertise" in debates surrounding the
+      future development of AI.
+  - title: Military Effectiveness and Naval Warfare
+    coauthors: [Stephen Biddle]
+    venue: Security Studies
+    citation: "33 (3): 325-347"
+    year: 2024
+    url: https://www.tandfonline.com/doi/full/10.1080/09636412.2024.2363533
+    cv_url: https://doi.org/10.1080/09636412.2024.2363533   # the link the PDF CV uses for this title
+    image: van-de-velde-royal-prince.jpg
+    cover: covers/security-studies-33-3.jpg
+    tone: green
+    related: { label: "The NAVBATTLE dataset", href: "data.html#navbattle" }
+    # John's summary, 2026-12-20.
+    summary: >
+      Military effectiveness has attracted a growing literature, but this work
+      has focused overwhelmingly on continental warfare. We find important
+      differences deriving from the contrasting nature of the sea and land as
+      military environments, which have made naval outcomes more sensitive to
+      materiel, quicker, and more one-sided. But there are also important
+      similarities involving material-nonmaterial interactions.
+    abstract: >
+      Military effectiveness has attracted a growing literature, but this work
+      has focused overwhelmingly on continental warfare. China's rise
+      highlights naval warfare. Do this literature's central findings hold for
+      war at sea? We explore this question by comparing patterns in naval and
+      land combat via a new dataset on all interstate surface naval battles
+      fought between 1649 and 1988. We find important differences deriving from
+      the contrasting nature of the sea and land as military environments,
+      which have made naval outcomes more sensitive to materiel, quicker, and
+      more one-sided. But there are also important similarities involving
+      material-nonmaterial interactions. These features pose important
+      implications for policy on future anti-access/area denial (A2/AD) warfare
+      in East Asia, the balance of investment in skill and materiel in naval
+      resource allocation, and research on military effectiveness.
+
+working_papers:
+  - title: "Where the Model Frequently Meets the Road: Combining Statistical, Formal, and Case Study Methods"
+    coauthors: [Andrew Bennett, Bear Braumoeller]
+    status: Under Review
+    preprints:
+      arxiv: https://arxiv.org/abs/2202.08062
+      ssrn: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7733798
+    abstract: >
+      This paper briefly analyzes the working or default assumptions
+      researchers in the formal, statistical, and case study traditions
+      typically hold regarding the sources of unexplained variance, parameter
+      values, functional forms, time, and external validity. We argue that
+      these working assumptions are often not essential to each method, and
+      that these assumptions can be relaxed in ways that allow multimethod work
+      to proceed. We then analyze the comparative advantages of different
+      combinations of formal, statistical, and case study methods, and offer
+      advice on how to combine these methods.
+  - title: Social Science Pedagogy in the AI Era
+    coauthors: [Andrew Bennett]
+  - title: "Producing More, Learning Less? Political Science under a Growing Burden of Knowledge"
+    abstract: >
+      Political scientists are producing more research than ever.
+      Consequently, a burden of knowledge is emerging as new scholars must
+      absorb more before they can contribute. How well is the discipline
+      actually learning from all this new work? Across the sciences, research
+      has grown steadily less "disruptive," more often extending prior work
+      than redirecting it. Political science is no different. Such a decline in
+      disruptive work could mean two very different things. The discipline may
+      be maturing around shared foundations, or its subfields may be turning
+      inward, each building on its own canon in isolation. To distinguish
+      between these possibilities, I measure both the disruption and breadth of
+      citations for 126 political science and 70 economics journals inside a
+      508-journal citation universe that resolves 21.4 million citations from
+      1990 to 2024. Political science is consolidating, and the movement
+      divides almost evenly between the two readings. Articles that cite
+      broadly and redirect the discipline have fallen by nearly half. The
+      discipline's broadest journals were once its most redirecting and are now
+      its most consolidating. Articles that extend a canon in isolation are
+      now, narrowly, the discipline's largest type of work. Yet how broadly
+      articles cite has barely changed in thirty-five years, an outcome neither
+      reading predicts. AI-accelerated production sharpens the stakes of this
+      issue, because the tools driving it most cheapen exactly that narrow,
+      canon-extending work.
+  - title: Prediction Markets and War
+
+works_in_progress:
+  - title: "State Capacity and Capital-Intensive Warfare: The Influence of Institutional Structure During the Anglo-Dutch Wars"
+  - title: "Time and the Nation: War, History, and Collective Identity in the Works of Erich Auerbach and Walter Benjamin"
+  - title: "Defining Militarism: Towards an Empirical Framework"
+
+commentary:
+  - title: War by Other Means
+    venue: Palladium Magazine
+    date: 2026-06-23
+    url: https://www.palladiummag.com/2026/06/23/war-by-other-means/
+    image: writing/palladium-war-by-other-means.jpg
+    # The summary is taken from the piece itself. John may replace it with his own line.
+    summary: >
+      The growing use of drones is both a cause and a consequence of an ongoing
+      transformation of military power. A fundamental source of political power
+      has begun to shift from the people toward the firms that make those
+      machines.
+    note: Interviewed on MTS, June 30, 2026
+    note_url: https://www.mts.now/guests/John_Severini
+    note_outlet: MTS                      # the PDF CV sets this word in italics and links it
+    note_outlet_url: https://www.mts.now/
+  - title: The Limits of Naval Technology Alone
+    coauthors: [Stephen Biddle]
+    venue: Lawfare
+    date: 2026-05-17
+    url: https://www.lawfaremedia.org/article/the-limits-of-naval-technology-alone
+    image: writing/lawfare-limits-of-naval-technology.jpg
+    # The summary is the line Lawfare ran under the title.
+    summary: What two World War II naval battles can teach the U.S. Navy today.
+  - title: The Importance of the Battle of Savo Island
+    coauthors: [Stephen Biddle]
+    venue: War on the Rocks
+    date: 2026-04-27
+    url: https://warontherocks.com/the-importance-of-the-battle-of-savo-island/
+    image: writing/canberra-savo-island.jpg
+    # John's description of the piece, 2026-12-20: a battle history for the Battle Studies series.
+    summary: A history of the Battle of Savo Island, written for the Battle Studies series at War on the Rocks.
+  - title: Digital Frontiers, Corporate Sovereignty, and the Future of the CEO
+    venue: Corporate Political Responsibility
+    date: 2024-02-27
+    url: https://www.corporate-political-responsibility.org/post/second-place-essay-2024-by-john-severini
+    logo: logos/corporate-political-responsibility.png
+    # The summary is taken from the piece itself. John may replace it with his own line.
+    summary: >
+      The realities of international power politics will thrust powerful CEOs
+      into the new, dynamic role of statesman-executive. Corporations are
+      quickly beginning to demonstrate a new form of digital sovereignty as
+      they begin outpacing the capabilities of state actors to establish and
+      police rules across new internet platforms.
+
+policy_reports:
+  - title: Empirical Analysis for Meeting Great Power Challenges
+    coauthors: [Stephen Biddle, Eli Berman, Eric Min, Laura Samotin, Meyer Thalheimer]
+    venue: Office of Naval Research
+    date: 2024-02-01
+    url: https://apps.dtic.mil/sti/html/trecms/AD1220530/
+    # The summary is the first sentence of the abstract.
+    summary: >
+      The project is intended to support the National Defense Strategy by
+      identifying factors that will shape the ability of great powers such as
+      China or Russia to use new technology and new strategies effectively.
+    abstract: >
+      The project is intended to support the National Defense Strategy by
+      identifying factors that will shape the ability of great powers such as
+      China or Russia to use new technology and new strategies effectively. It
+      does this by exploiting new data sources and novel research methodologies
+      to build stronger theories of combat outcomes in modern great power
+      warfare. From these findings, we draw implications for U.S. policies to
+      deter such rivals, and to project power successfully if deterrence fails.
+  - title: Assessing the Reliability of the Future Years Defense Program and Building a Forecast
+    coauthors: [Andrew Hunter, Gregory Sanders]
+    venue: Acquisition Research Program
+    date: 2021-05-10
+    url: https://calhoun.nps.edu/handle/10945/68118
+    # John's summary, 2026-12-20. He approved moving "reliability" before the name.
+    summary: >
+      This project created a dataset and employs it to study the reliability of
+      the Future Years Defense Program (FYDP), focusing on two sources of
+      uncertainty: differences in approach between military departments and
+      differences in volatility between those line items in the base budget and
+      those that include contingency operation spending.
+    abstract: >
+      Discerning, negotiating, and communicating priorities are necessary tasks
+      for the U.S. defense acquisition system to effectively implement its
+      portion of the National Defense Strategy. One of the Department of
+      Defense's central tools for doing so is the Future Years Defense Program
+      (FYDP), a projection of the cost and composition of the force over the
+      next 5 years. This project created a dataset and employs it to study FYDP
+      reliability, focusing on two sources of uncertainty: differences in
+      approach between military departments and differences in volatility
+      between those line items in the base budget and those that include
+      contingency operation spending.
+
+# The Data page shows every dataset in this list, in this order.
+datasets:
+  - name: "NAVBATTLE: A New Dataset for Naval Warfare"
+    url: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/HGZGCY
+    license: CC0 1.0
+    article_url: https://www.tandfonline.com/doi/full/10.1080/09636412.2024.2363533
+    repository: Harvard Dataverse   # the label on the button that leads to the files
+    id: navbattle
+    short_name: NAVBATTLE
+    tagline: A new dataset for naval warfare
+    lead: "573 major naval engagements between 1649 and 1988, and 10,396 warships constructed between 1623 and 2006."
+    cv_line: "Details information on 573 major naval engagements between 1649 and 1988 and 10,396 warships constructed between 1623 and 2006"
+    figures:
+      - { n: "573", label: naval battles }
+      - { n: "10,396", label: warships }
+      - { n: "43", label: wars and conflicts }
+      - { n: "1649–1988", label: years covered }
+    availability: "NAVBATTLE is available on Harvard Dataverse as replication data for “Military Effectiveness and Naval Warfare.”"
+    # Asterisks mark italics.
+    description:
+      - >
+        NAVBATTLE is a new dataset for naval warfare. It is made up of two
+        interlocking datasets: *Ships* and *Battles*, both of which can be found in
+        the main NAVBATTLE file.
+      - >
+        The *Ships* dataset details information on 10,396 warships constructed as
+        early as 1623. It includes all warships that participated in at least one
+        battle that meets the NAVBATTLE inclusion criteria. It lists a variety of
+        information about these individual ships including their given name, class,
+        armaments, and combat experience. The *Battles* dataset aggregates all its
+        material and complement values from the *Ships* dataset.
+      - >
+        The *Battles* dataset details information on 573 naval engagements beginning
+        in the year 1649 and ending in the year 1988. It includes all 573 known
+        oceangoing interstate surface naval battles between 1649 and 1988 with at
+        least three major surface warships engaged and at least one on each side.
+        The data encompass all 43 wars and conflicts with battles that meet these
+        inclusion criteria.
+      - >
+        “Major surface warships” are defined as frigates or larger combatants in the
+        Age of Sail, destroyers or larger combatants in the Age of Steam, and
+        vessels of at least 65 tons displacement equipped with long-range
+        anti-ship missiles in the post-World War II era. Battles involving submarines, aircraft, mines,
+        and coastal artillery are included if they meet the surface-warship
+        inclusion criterion, but not otherwise. Naval shore bombardments without
+        hostile surface warships are thus excluded, as are aerial battles without
+        surface warships on both sides (aircraft carriers are considered surface
+        warships) and submarine attacks on merchant ships where the action did not
+        involve at least one surface warship on each side.
+      - >
+        These NAVBATTLE data include observations on losses in ships, personnel, and
+        tonnage; victories, defeats, and draws; battle duration; material balances
+        in ships, guns, and displacement; battle dates and geo-coded locations; and
+        identification of commanders and nationalities. Codings for victories,
+        defeats, and draws represent consensus views among historical accounts, and
+        reflect the relationship between battle outcomes and combatant objectives.
+      - >
+        NAVBATTLE also includes a Battle Visualizer that combines the *Ships* and
+        *Battles* datasets together for a useful visual aid showing all ships
+        present in each battle.
+
+grants:
+  - funder: National Endowment for the Humanities, Humanities Research Centers on Artificial Intelligence
+    project: Initiative on Artificial Intelligence and Democratic Citizenship (AIDC)
+    with: [Mark Fisher, Matthew Hamilton]
+    amount: "$750,000"
+    url: "https://www.neh.gov/sites/default/files/2025-07/Summer%202025%20grants%20list%20state%20by%20state%20FINAL%20.pdf#page=4"
+    years: 2025 – 2028
+
+fellowships:
+  - name: "Georgetown University, AI Fellows Program"
+    years: "2026 – 2027"
+    url: https://www.georgetown.edu/artificial-intelligence/ai-fellows/
+    about: true          # also listed under Current roles on the About page
+  - name: "University of Texas at Austin, Clements Center for National Security Summer Seminar in History and Statecraft Fellowship"
+    years: "2026"
+    url: https://www.clementscenter.org/clements-summer-seminar-in-history-and-statecraft/
+  - name: "University of Notre Dame, O'Brien Notre Dame International Security Center, Hans J. Morgenthau Fellowship"
+    years: "2026 – 2027"
+    url: https://ondisc.nd.edu/graduate-program/hans-j-morganthau-fellowship/
+
+awards:
+  - { name: "Georgetown University, Summer Research Award", amount: "$5,000", year: 2026 }
+  - { name: "Georgetown University, Collaborative Research Award", amount: "$6,500", year: 2025 }
+  - { name: "Georgetown University, Methodology Skill Building Award (Institute for Qualitative and Multi-Method Research, Syracuse University)", amount: "$5,000", year: 2024 }
+  - { name: "Corporate Political Responsibility Essay Prize", amount: "$1,000", year: 2024 }
+
+talks:
+  2027:
+    - International Studies Association (Invited)
+    - Georgetown SFS – Renewing Our Purpose Workshop
+  2026:
+    - American Political Science Association
+    - Midwest Political Science Association
+    - International Studies Association
+  2024:
+    - ISA Northeast
+    - ISA International Security Studies Section
+    - Military Force Analysis Seminar Series
+    - DC-Area International Relations Colloquium
+    - Midwest Political Science Association
+  2022:
+    - Military Force Analysis Seminar Series
+  2021:
+    - "Joint Chiefs of Staff, J5: Strategy, Plans, & Policy (Classified)"
+
+teaching:
+  institution: Georgetown University
+  courses:
+    - { year: 2026, course: "Seminar – Claude Code for Social Science Research" }
+    - { year: 2025, course: "GOVT 1600 – International Relations", role: TA }
+    - { year: 2024, course: "GOVT 1600 – International Relations", role: TA }
+    - { year: 2024, course: "GOVT 2603 – International Law", role: TA }
+    - { year: 2023, course: "GOVT 1800 – Elements of Political Philosophy", role: TA }
+
+service:
+  - { role: "Member, Committee on AI in the Social Sciences, Georgetown University", years: "2026 – Present" }
+  - { role: "President, Georgetown University Graduate Political Science Association", years: "2024 – 2025" }
+  - { role: "Ambassador, Georgetown Political Science Predoctoral Summer Institute", years: "2025 – 2026" }
+referee: [International Security, Security Studies]
+
+experience:
+  - institution: Georgetown University
+    unit: Department of Government
+    roles:
+      - { title: "Research Assistant (Andrew Bennett)", years: "2025 – 2026" }
+  - institution: Columbia University
+    unit: Saltzman Institute of War and Peace Studies (SIWPS)
+    roles:
+      - { title: "Lead Research Analyst", years: "2021 – 2022" }
+      - { title: "Research Assistant (Stephen Biddle)", years: "2020 – 2021" }
+  - institution: Center for Strategic and International Studies (CSIS)
+    unit: Defense-Industrial Initiatives Group (DIIG)
+    roles:
+      - { title: "Research Analyst", years: "2020 – 2021" }
+
+skills:
+  - Claude Code, Codex
+  - R, Stata, Python, Excel
+  - LaTeX, HTML, CSS
+  - ArcGIS, ArcMap, QGIS
+
+profiles:
+  georgetown360: https://gufaculty360.georgetown.edu/s/contact/0031Q00002ZhqZjQAJ/john-severini
+  google_scholar: https://scholar.google.com/citations?hl=en&user=JbXtQqMAAAAJ
+  orcid: https://orcid.org/0000-0002-3676-7225
+  ssrn: https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=6898930
+  philpapers: https://philpeople.org/profiles/john-severini
+  repec: https://authors.repec.org/pro/pse830/
+  researchgate: https://www.researchgate.net/profile/John-Severini
+  github: https://github.com/JohnSeverini
+  linkedin: https://www.linkedin.com/in/johnseverini/   # as in the CV; John confirmed 2026-12-20
+  x: https://x.com/John_Severini   # as in the PDF CV
+  bluesky: https://bsky.app/profile/johnseverini.bsky.social
+  substack: https://substack.com/@johnseverini
+  letterboxd: https://letterboxd.com/JohnSeverini/   # added at John's request, 2026-12-19
+
+# The images the site uses: the credit printed at the foot of the page, and where each came from.
+# In a credit, asterisks mark a title to be set in italics. `commons` names the Wikimedia Commons
+# file an image came from, and `source` gives any other address. The credits of the banners are
+# set in site/site.yaml, beside each banner.
+# Files with a width suffix (-900, -1000, -1600, -1700) are smaller copies of the file without
+# the suffix. The file ending in -preview is the wide crop shown when a link to the site is shared.
+# The build names any file in content/images that no page uses. Such files do not belong here.
+images:
+  - file: motte-la-rochelle.jpg
+    credit: "Henri-Paul Motte, *Richelieu at the Siege of La Rochelle*, 1881. Musée d'Orbigny-Bernon, La Rochelle."
+    where: "Home, top of the page, and the picture shown when a link to the site is shared"
+  - file: charles-ausburne-1943.jpg
+    credit: "USS *Charles Ausburne*, flagship of Destroyer Squadron 23, in the Solomon Islands, 1943–44. Naval History and Heritage Command, NH 59856."
+    where: "Home, International Security article"
+    commons: "File:USS Charles Ausburne (DD-570) underway in the Solomon Islands, circa in 1943 (NH 59856).jpg"
+  - file: van-de-velde-royal-prince.jpg
+    credit: "Willem van de Velde the Younger, *The Surrender of the Royal Prince*, c. 1670. Rijksmuseum, Amsterdam (SK-C-1743)."
+    where: "Home, Security Studies article"
+  - file: de-witte-exchange-1700.jpg
+    credit: "Emanuel de Witte, The Courtyard of the Exchange in Amsterdam, 1653. Museum Boijmans Van Beuningen, Rotterdam."
+    where: "Research banner"
+  - file: nevinson-returning-to-the-trenches.jpg
+    credit: "C. R. W. Nevinson, Returning to the Trenches, 1914. National Gallery of Canada, Ottawa."
+    where: "Writing banner"
+    commons: "File:Returning to the Trenches (1914).jpg"
+  - file: wadsworth-dazzle-ships-banner.jpg
+    credit: "Edward Wadsworth, Dazzle-ships in Drydock at Liverpool, 1919. National Gallery of Canada, Ottawa."
+    where: "Data banner"
+    commons: "File:Dazzle-ships in Drydock at Liverpool.jpg"
+  - file: gris-still-life-newspaper.jpg
+    credit: "Juan Gris, Still Life with Newspaper, 1916. The Phillips Collection, Washington, DC."
+    where: "CV banner"
+    commons: "File:Juan Gris - Still Life with Newspaper - Google Art Project.jpg"
+  - file: cooke-washington.jpg
+    credit: "George Cooke, City of Washington from Beyond the Navy Yard, 1833. White House Collection, White House Historical Association."
+    where: "About banner"
+    commons: "File:City of Washington from Beyond the Navy Yard by George Cooke, 1833.jpg"
+  - file: covers/international-security-50-3.jpg
+    credit: "Cover of *International Security* 50, no. 3 (Winter 2025/26). MIT Press."
+    where: "Research page, beside the article"
+  - file: covers/oxford-intersections-ai-in-society.jpg
+    credit: "Cover image of *Oxford Intersections: AI in Society*. Oxford University Press."
+    where: "Research page, beside the article"
+  - file: covers/security-studies-33-3.jpg
+    credit: "Cover of *Security Studies* 33, no. 3 (June–July 2024). Routledge, Taylor & Francis Group."
+    where: "Research page, beside the article"
+  - file: writing/lawfare-limits-of-naval-technology.jpg
+    credit: "USS *Blue Ridge* and JS *Asahi* in the South China Sea, April 2026. U.S. Navy photograph by Damian Cook."
+    where: "Writing page, beside the Lawfare essay"
+    source: "https://www.lawfaremedia.org/article/the-limits-of-naval-technology-alone"
+  - file: writing/canberra-savo-island.jpg
+    credit: "HMAS *Canberra* sinking on the morning after the Battle of Savo Island, with USS *Blue* alongside and USS *Patterson* approaching, 9 August 1942. Official U.S. Navy photograph 80-G-13488."
+    where: "Writing page, beside the War on the Rocks essay"
+    commons: "File:Damaged HMAS Canberra (D33) with US destroyers on 9 August 1942.jpg"
+  - file: writing/palladium-war-by-other-means.jpg
+    credit: "Staff Sgt. W. J. Harkins, right, and Staff Sgt. R. V. Wyatt of the 3rd Remotely Piloted Vehicle Platoon guide a Pioneer RPV in for a landing during Operation Desert Shield, Jubail, Saudi Arabia, 27 November 1990. Photograph by Staff Sgt. J. R. Ruark. U.S. National Archives."
+    where: "Writing page, beside the Palladium essay"
+    source: "https://nara.getarchive.net/media/staff-sgt-w-j-harkins-right-and-staff-sgt-rv-wyatt-of-the-3rd-remotely-piloted-ee3477"
+  - file: logos/corporate-political-responsibility.png
+    credit: "Logo of the Corporate Political Responsibility essay prize."
+    where: "Writing page, beside the prize essay"
+    source: "https://www.corporate-political-responsibility.org/post/second-place-essay-2024-by-john-severini"
+  - file: jevons-coal-question-detail.jpg
+    credit: "W. Stanley Jevons, plate from *The Coal Question*, third edition, edited by A. W. Flux, 1906. First published 1865. Cornell University Library."
+    where: "Home, AI article"
+    source: "https://archive.org/details/cu31924030105294"

@@ -1,0 +1,7 @@
+# Text files keep LF line endings on every machine, so what the builds write matches what is committed.
+* text=auto eol=lf
+# These are never text, whatever their first bytes look like.
+*.pdf binary
+*.jpg binary
+*.png binary
+*.woff2 binary

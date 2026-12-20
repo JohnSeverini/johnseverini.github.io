@@ -1,0 +1,169 @@
+# Settings for the site build (site/build.py): addresses, search tags, banners and redirects.
+# Everything the pages say (the homepage text, publications, CV entries, profiles) lives in
+# content/content.yaml. In a credit, asterisks mark italics.
+
+base_url: https://johnseverini.com
+site_name: John Severini
+twitter: "@john_severini"
+# The picture shown when a link to the site is shared in a message or a post. Those cards are
+# wide, so this must be a wide image, about 1200 by 630. The earlier site named the portrait,
+# and a wide card cut the face out of it.
+preview_image: motte-la-rochelle-preview.jpg
+preview_alt: "Cardinal Richelieu in a red cape and armour stands on a sea wall of timber piles, watching warships burn in a green sea."
+# The photograph on the About page. The data that search engines read names it as the picture
+# of the person, now that link previews show the painting.
+portrait: headshot.jpg
+cv_pdf_name: John_Severini_CV.pdf  # the name the CV has on the site, whatever the source file is called
+
+nav:
+  - { page: research, label: Research }
+  - { page: public-writing, label: Writing }
+  - { page: data, label: Data }
+  - { page: cv, label: CV }
+  - { page: about, label: About }
+
+# Titles match those of the earlier site so that search results do not change. A description may use {name},
+# {role}, {institution} and {fields}, which are filled in from content.yaml.
+pages:
+  index:
+    template: home.html
+    title: "John Severini"
+    description: "{role} at {institution} studying {fields}."
+    # One line on the dissertation under the opening image: its title, the expected year and the
+    # question it asks, linked to the Research page. Set to false to remove it.
+    show_dissertation: true
+    hero:
+      image: motte-la-rochelle.jpg
+      srcset: [[motte-la-rochelle-1000.jpg, 1000], [motte-la-rochelle-1600.jpg, 1600], [motte-la-rochelle.jpg, 2400]]
+      pos: "74% 62%"
+      alt: "Cardinal Richelieu in a red cape and armour stands on a sea wall of timber piles, watching warships burn in a green sea."
+      credit: "Henri-Paul Motte, *Richelieu at the Siege of La Rochelle*, 1881. Musée d'Orbigny-Bernon, La Rochelle."
+    # alt text for the pictures beside the research on the homepage
+    plate_alt:
+      charles-ausburne-1943.jpg: "A black-and-white photograph of a destroyer steaming at speed across calm water, with hills on the horizon."
+      jevons-coal-question-detail.jpg: "A printed chart from 1906 in which two curves of British coal output rise steeply and run off the top of the grid."
+      van-de-velde-royal-prince.jpg: "Dutch and English warships under grey cloud. The English flagship Royal Prince, aground, strikes her colours."
+    plate_pos:
+      charles-ausburne-1943.jpg: "50% 58%"
+      jevons-coal-question-detail.jpg: "50% 60%"
+      van-de-velde-royal-prince.jpg: "50% 70%"
+
+  research:
+    template: research.html
+    title: "Research – John Severini"
+    description: "Research publications, working papers, and works in progress by John Severini."
+    h1: Research
+    sub: "Articles, dissertation, working papers, and work in progress"
+    banner:
+      image: de-witte-exchange-1700.jpg
+      srcset: [[de-witte-exchange-900.jpg, 900], [de-witte-exchange-1700.jpg, 1700]]
+      pos: "50% 68%"
+      alt: "Detail of a painting: merchants in black cloaks and hats talk in the courtyard of the Amsterdam Exchange."
+      credit: "Emanuel de Witte, *The Courtyard of the Exchange in Amsterdam* (detail), 1653. Museum Boijmans Van Beuningen, Rotterdam."
+
+  public-writing:
+    template: writing.html
+    title: "Public Writing – John Severini"
+    description: "Essays, commentary, and policy reports by John Severini."
+    h1: Public writing
+    sub: "Essays, commentary, and policy reports"
+    banner:
+      image: nevinson-returning-to-the-trenches.jpg
+      srcset: [[nevinson-returning-to-the-trenches-1000.jpg, 1000], [nevinson-returning-to-the-trenches-1600.jpg, 1600], [nevinson-returning-to-the-trenches.jpg, 2400]]
+      pos: "50% 20%"
+      alt: "Detail of a painting: French soldiers marching with rifles and packs, drawn in angular planes of blue, grey and red."
+      credit: "C. R. W. Nevinson, *Returning to the Trenches* (detail), 1914. National Gallery of Canada, Ottawa."
+
+  data:
+    template: data.html
+    title: "Data – John Severini"
+    description: "Data for John Severini’s research projects."
+    h1: Data
+    banner:
+      image: wadsworth-dazzle-ships-banner.jpg
+      srcset: [[wadsworth-dazzle-ships-banner-1000.jpg, 1000], [wadsworth-dazzle-ships-banner-1600.jpg, 1600], [wadsworth-dazzle-ships-banner.jpg, 2400]]
+      pos: "50% 27%"
+      pos_s: "50% 63%"
+      alt: "Detail of a painting: a ship in dry dock painted in black and white dazzle camouflage, with dockyard buildings behind."
+      credit: "Edward Wadsworth, *Dazzle-ships in Drydock at Liverpool* (detail), 1919. National Gallery of Canada, Ottawa."
+
+  cv:
+    template: cv.html
+    title: "CV – John Severini"
+    description: "Curriculum Vitae for John Severini."
+    h1: Curriculum vitae
+    banner:
+      image: gris-still-life-newspaper.jpg
+      srcset: [[gris-still-life-newspaper-1000.jpg, 1000], [gris-still-life-newspaper-1600.jpg, 1600], [gris-still-life-newspaper.jpg, 2400]]
+      pos: "50% 66%"
+      alt: "Detail of a painting: a Cubist still life in greys and black with a folded newspaper, a glass and a lemon."
+      credit: "Juan Gris, *Still Life with Newspaper* (detail), 1916. The Phillips Collection, Washington, DC."
+
+  about:
+    template: about.html
+    title: "About – John Severini"
+    description: "Biographical information about {name}, {role} at {institution}."
+    h1: About
+    banner:
+      image: cooke-washington.jpg
+      srcset: [[cooke-washington-1000.jpg, 1000], [cooke-washington-1600.jpg, 1600], [cooke-washington.jpg, 2400]]
+      pos: "50% 44%"
+      alt: "Detail of a painting: Washington in 1833 seen across the Anacostia River, with the Capitol on the skyline and ships at the Navy Yard."
+      credit: "George Cooke, *City of Washington from Beyond the Navy Yard* (detail), 1833. White House Collection, White House Historical Association."
+
+# Old addresses that now lead somewhere else. Each becomes a small file that forwards the visitor.
+# The build stops writing a redirect after its remove_after date.
+redirects:
+  - { from: contact.html, to: "about.html#contact", remove_after: 2027-12-31 }
+  - { from: policy-writing.html, to: public-writing.html, remove_after: 2027-12-31 }
+
+# Where the finished site goes, relative to this folder. GitHub Pages serves it.
+publish_to: ../docs
+
+# Files in that folder which this build does not make and never changes or removes.
+keep:
+  - brownbag            # the guide built with Quarto; listed in the sitemap, linked from nowhere
+  - site_libs           # scripts and styles the guide loads
+  - styles.css          # the earlier site's stylesheet, which the guide loads
+  - search.json         # the guide's search index
+  - "files/John_Severini - CV - 2026-12-08.pdf"   # the CV's address on the earlier site, in case it is linked somewhere
+
+# The guide asks for its icon at this address. The build puts the site icon there.
+legacy_icon: images/js.png
+
+# Pages in the sitemap that this build does not make, each with the date it last changed.
+sitemap_extra:
+  - { path: brownbag/index.html, lastmod: "2026-03-12T13:47:13.595Z" }
+
+# Every address the site has published. After each build, each must still lead to a page or a
+# redirect, or the build stops. When a redirect is retired, remove its address here too.
+published_addresses:
+  - index.html
+  - about.html
+  - cv.html
+  - research.html
+  - data.html
+  - public-writing.html
+  - contact.html
+  - policy-writing.html
+  - brownbag/index.html
+
+# How each profile in content.yaml is labelled, and where it appears.
+profiles:
+  footer: [georgetown360, google_scholar, orcid, ssrn, philpapers, repec, researchgate, github, linkedin, bluesky, x, substack, letterboxd]
+  academic: [google_scholar, orcid, ssrn, philpapers, repec, researchgate]
+  social: [bluesky, x, substack, linkedin, github, letterboxd]
+  labels:
+    georgetown360: Georgetown360
+    google_scholar: Google Scholar
+    orcid: ORCID
+    ssrn: SSRN
+    philpapers: PhilPapers
+    repec: RePEc
+    researchgate: ResearchGate
+    github: GitHub
+    linkedin: LinkedIn
+    bluesky: Bluesky
+    x: X
+    substack: Substack
+    letterboxd: Letterboxd

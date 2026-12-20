@@ -1,0 +1,6 @@
+# What site/build.py and cv/build_cv.py need:  pip install -r requirements.txt
+# The CV build also needs a LaTeX installation with pdflatex (MiKTeX or TeX Live).
+PyYAML>=6.0
+Jinja2>=3.1
+Pillow>=10.0
+pypdf>=4.0    # optional: lets the CV build report the number of pages

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_entries.html" import jump, item %}
+{% block body %}
+{{ jump([("articles", "Peer-reviewed articles", articles | length), ("dissertation", "Dissertation", 0), ("working-papers", "Working papers", working_papers | length), ("in-progress", "In progress", works_in_progress | length)]) }}
+    <section class="sect marked" id="articles" style="--tone: var(--navy)">
+      <h2>Peer-reviewed articles</h2>
+      <div class="items">
+        {% for a in articles %}
+        {{ item([("yr", a.year), ("venue", a.venue)], a.title, a.url, meta=[a.coauthors | with_, (a.citation | t) if a.citation else ""] | select | join(" &middot; "), summary=a.summary, links=a | paper_links, abstract=a.abstract, image=a.image, cover=a.cover) }}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="sect marked" id="dissertation" style="--tone: var(--umber)">
+      <h2>Dissertation</h2>
+      <div class="items">
+        {{ item([("yr", person.phd_expected), ("venue", "Expected"), ("when", phd.institution)], phd.dissertation | replace(" – ", "–"), meta="Committee: " ~ (phd.committee | t), abstract=phd.dissertation_abstract) }}
+      </div>
+    </section>
+
+    <section class="sect marked" id="working-papers" style="--tone: var(--green)">
+      <h2>Working papers</h2>
+      <div class="items">
+        {% for a in working_papers %}
+        {# the margin names a status only where it adds something to the heading #}
+        {{ item([("venue", (a.status | sentence) if a.status else "")], a.title, meta=a.coauthors | with_, links=a | preprint_links, abstract=a.abstract) }}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="sect marked" id="in-progress" style="--tone: var(--ochre)">
+      <h2>In progress</h2>
+      <div class="items">
+        {% for a in works_in_progress %}
+        {{ item([], a.title) }}
+        {% endfor %}
+      </div>
+    </section>
+{% endblock %}

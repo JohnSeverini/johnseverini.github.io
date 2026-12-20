@@ -4,3 +4,13 @@
 **/*.quarto_ipynb
 
 /brownbag/
+
+# Private working folder: design experiments, notes, and the archive of images considered.
+# Never deployed. The underscore also makes Quarto skip it.
+/_lab/
+
+# Scratch folders the builds write. The published copy of the site is docs/.
+/site/out/
+/cv/build/
+/_quarto_out/
+__pycache__/
