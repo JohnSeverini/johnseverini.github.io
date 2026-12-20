@@ -4,7 +4,8 @@ This is the source of johnseverini.com, John Severini's academic website. GitHub
 
 ## Rules
 
-- **Nothing goes live without John's word.** Work on a branch. Branches, local commits and tags need no approval. Ask before pushing, before opening or merging a pull request, and before anything else that changes `main`.
+- **Nothing goes live without John's word.** Never push to `main`, or merge into it, unless John has said to. Local commits, branches and tags need no approval.
+- **Routine updates go straight onto `main`.** John's routine is to edit the content file, run the build, then commit and push from VS Code. Do not add branches or pull requests to it. Use a branch only for a large change to the build, the templates or the design, or for work that will sit unfinished. When such a branch is done and John says so, merge it into `main` locally and push. John does not use pull requests.
 - **`docs/` is build output.** Change `content/content.yaml`, `site/site.yaml`, a template or the stylesheet, then run `python site/build.py`. Never edit `docs/` by hand. The files listed under `keep` in `site/site.yaml` are the exception: the build leaves them alone.
 - **Search ranking must not suffer.** Every address under `published_addresses` in `site/site.yaml` must keep working. Retire a page with a redirect, never by deleting it. Only `404.html` may carry `noindex`. Page titles match those of the earlier site on purpose. If the build reports a problem, fix its cause. Do not weaken the check.
 - **Never point Quarto at `docs/`.** A full `quarto render` empties its output folder first. Quarto builds only the brownbag guide, into `_quarto_out/`.
