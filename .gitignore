@@ -14,3 +14,6 @@
 /cv/build/
 /_quarto_out/
 __pycache__/
+
+# Claude Code's settings for this one machine. Shared instructions are in CLAUDE.md.
+/.claude/settings.local.json
