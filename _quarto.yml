@@ -1,12 +1,12 @@
+# Quarto builds only the brownbag guide (brownbag/index.qmd). Every other page of the site is
+# built by site/build.py, which owns docs/. Quarto must never write into docs/: a full render
+# empties its output folder first. Its output goes to _quarto_out/, and the guide is copied
+# from there into docs/ by hand. See README.md.
 project:
   type: website
-  output-dir: docs
+  output-dir: _quarto_out
   render:
-    - "*.qmd"
     - "brownbag/index.qmd"
-  resources:
-    - robots.txt
-    - CNAME
 
 website:
   title: "John Severini"
@@ -14,11 +14,11 @@ website:
   description: "PhD Candidate in Political Science at Georgetown University."
   open-graph:
     title: "John Severini"
-    description: "PhD Student at Georgetown University"
+    description: "PhD Candidate at Georgetown University"
     image: images/headshot.jpg
   twitter-card:
     title: "John Severini"
-    description: "PhD Student at Georgetown University"
+    description: "PhD Candidate at Georgetown University"
     image: images/headshot.jpg
     creator: "@john_severini"
   image: "images/headshot.jpg"
@@ -29,19 +29,17 @@ website:
     title: "John Severini"
     left:
       - text: "Home"
-        href: index.qmd
-      - text: "About"
-        href: about.qmd
-      - text: "CV"
-        href: cv.qmd
+        href: /index.html
       - text: "Research"
-        href: research.qmd
+        href: /research.html
+      - text: "Writing"
+        href: /public-writing.html
       - text: "Data"
-        href: data.qmd
-      - text: "Public Writing"
-        href: public-writing.qmd
-      - text: "Contact"
-        href: contact.qmd
+        href: /data.html
+      - text: "CV"
+        href: /cv.html
+      - text: "About"
+        href: /about.html
   page-footer:
     center: "© 2026 John Severini"
     background: "#2c2c2c"
@@ -71,7 +69,7 @@ format:
             "@type": "Person",
             "name": "John Severini",
             "url": "https://johnseverini.com",
-            "jobTitle": "PhD Student",
+            "jobTitle": "PhD Candidate",
             "affiliation": {
               "@type": "Organization",
               "name": "Georgetown University"
