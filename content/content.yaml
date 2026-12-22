@@ -15,19 +15,17 @@ person:
     - Intercultural Center (ICC) 681
     - 37th and O Streets, N.W.
     - Washington DC 20007
-  # Used in the descriptions search engines show.
+  # Printed on the CV under the PhD, and used in the descriptions search engines show.
   fields: [International Relations, Political Theory, Political Methodology]
 
-# The text of the red panel on the homepage. It is John's homepage text from the earlier site with
-# two changes he approved: "I'll also be" became "I am also", and "Department" is capitalised.
-# In these texts, asterisks mark italics and [words](address) makes a link.
+# The text of the red panel on the homepage. In these texts, asterisks mark italics and
+# [words](address) makes a link.
 home_intro:
   lead: "I'm John Severini, a PhD candidate at Georgetown University's Department of Government and a co-founder of Georgetown's [Initiative on Artificial Intelligence and Democratic Citizenship](https://aidc.georgetown.edu/). I am also a Hans J. Morgenthau Fellow at the University of Notre Dame for the 2026–27 academic year."
   mid: "My research primarily centers on technology, military effectiveness, and the relationship between the state and the private sector. In addition, I write about political methodology, specifically focusing on mixed methods integration and the growing role of AI as a tool in social science."
-  fine: "My academic work has been published at *International Security*, *Security Studies*, and *Oxford Intersections: AI in Society*. I've also written essays and commentary for venues like *Lawfare*, *War on the Rocks*, and *Palladium Magazine*."
+  fine: "My academic work has been published in *International Security*, *Security Studies*, and *Oxford Intersections: AI in Society*. I've also written essays and commentary for venues like *Lawfare*, *War on the Rocks*, and *Palladium Magazine*."
 
-# The paragraphs beside the portrait on the About page. After the first, they are John's own
-# from the earlier site, with the name of Columbia's school corrected to "Public Affairs".
+# The paragraphs beside the portrait on the About page.
 about_intro:
   - "I am a PhD candidate in Georgetown University's Department of Government."
   - "Before joining Georgetown, I worked for Columbia University's [Saltzman Institute of War and Peace Studies (SIWPS)](https://www.siwps.org/) as well as for the [Center for Strategic and International Studies (CSIS)](https://www.csis.org/)."
@@ -52,7 +50,7 @@ education:
     year: 2027 (Expected)
     dissertation: "Wealth into Power: War, Private Enterprise, and the European State, 1650 – 1815"
     committee: Daniel Nexon (chair), Kathleen McNamara, Abraham Newman
-    # The prospectus abstract, as John supplied it on 2026-12-19. Use it verbatim.
+    # The prospectus abstract.
     dissertation_abstract: >
       Why did the same states that monopolized the use of military force never
       monopolize the production of its means? For centuries, states of every
@@ -94,11 +92,10 @@ articles:
     cover: covers/international-security-50-3.jpg
     tone: navy
     summary: >
-      U.S. forces held significant material and technological advantages in
-      both battles, yet suffered a catastrophic defeat at Savo Island and
-      achieved a lopsided victory at Cape Saint George. The decisive difference
-      lay in commanders' behavioral choices, organizational structure, and crew
-      proficiency in using technology under stress.
+      U.S. forces had the edge in material and technology at both Savo Island
+      and Cape Saint George, but lost the first battle badly and won the
+      second decisively. We trace the difference to command decisions,
+      organization, and how well crews used their technology under stress.
     abstract: >
       What explains success and failure in naval warfare? Most political
       science research on military effectiveness focuses on land combat, often
@@ -131,11 +128,10 @@ articles:
     cover: covers/oxford-intersections-ai-in-society.jpg
     tone: ochre
     summary: >
-      This article demonstrates the extent to which prominent debates about the
-      future of AI are best understood as subjective, philosophical
-      disagreements over the history and future of technological change rather
-      than as objective, material disagreements over the technologies
-      themselves.
+      Debates over whether AI will transform society rest on competing views
+      of how technology changes over time. We set out the questions that
+      divide transformationalists from skeptics and show how much the
+      transformationalist case has to prove.
     preprints:
       arxiv: https://arxiv.org/abs/2508.16692
       ssrn: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5404686
@@ -178,14 +174,11 @@ articles:
     cover: covers/security-studies-33-3.jpg
     tone: green
     related: { label: "The NAVBATTLE dataset", href: "data.html#navbattle" }
-    # John's summary, 2026-12-20.
     summary: >
-      Military effectiveness has attracted a growing literature, but this work
-      has focused overwhelmingly on continental warfare. We find important
-      differences deriving from the contrasting nature of the sea and land as
-      military environments, which have made naval outcomes more sensitive to
-      materiel, quicker, and more one-sided. But there are also important
-      similarities involving material-nonmaterial interactions.
+      Most research on military effectiveness studies war on land. Using a new
+      dataset of naval battles from 1649 to 1988, we find that war at sea
+      depends more on materiel and is decided faster and more one-sidedly. As
+      on land, though, material and nonmaterial factors interact.
     abstract: >
       Military effectiveness has attracted a growing literature, but this work
       has focused overwhelmingly on continental warfare. China's rise
@@ -257,7 +250,6 @@ commentary:
     date: 2026-06-23
     url: https://www.palladiummag.com/2026/06/23/war-by-other-means/
     image: writing/palladium-war-by-other-means.jpg
-    # The summary is taken from the piece itself. John may replace it with his own line.
     summary: >
       The growing use of drones is both a cause and a consequence of an ongoing
       transformation of military power. A fundamental source of political power
@@ -273,7 +265,6 @@ commentary:
     date: 2026-05-17
     url: https://www.lawfaremedia.org/article/the-limits-of-naval-technology-alone
     image: writing/lawfare-limits-of-naval-technology.jpg
-    # The summary is the line Lawfare ran under the title.
     summary: What two World War II naval battles can teach the U.S. Navy today.
   - title: The Importance of the Battle of Savo Island
     coauthors: [Stephen Biddle]
@@ -281,14 +272,12 @@ commentary:
     date: 2026-04-27
     url: https://warontherocks.com/the-importance-of-the-battle-of-savo-island/
     image: writing/canberra-savo-island.jpg
-    # John's description of the piece, 2026-12-20: a battle history for the Battle Studies series.
     summary: A history of the Battle of Savo Island, written for the Battle Studies series at War on the Rocks.
   - title: Digital Frontiers, Corporate Sovereignty, and the Future of the CEO
     venue: Corporate Political Responsibility
     date: 2024-02-27
     url: https://www.corporate-political-responsibility.org/post/second-place-essay-2024-by-john-severini
     logo: logos/corporate-political-responsibility.png
-    # The summary is taken from the piece itself. John may replace it with his own line.
     summary: >
       The realities of international power politics will thrust powerful CEOs
       into the new, dynamic role of statesman-executive. Corporations are
@@ -302,11 +291,10 @@ policy_reports:
     venue: Office of Naval Research
     date: 2024-02-01
     url: https://apps.dtic.mil/sti/html/trecms/AD1220530/
-    # The summary is the first sentence of the abstract.
     summary: >
-      The project is intended to support the National Defense Strategy by
-      identifying factors that will shape the ability of great powers such as
-      China or Russia to use new technology and new strategies effectively.
+      This project uses new data and methods to explain combat outcomes in
+      great power war. It draws implications for deterring China and Russia
+      and for projecting power if deterrence fails.
     abstract: >
       The project is intended to support the National Defense Strategy by
       identifying factors that will shape the ability of great powers such as
@@ -320,13 +308,11 @@ policy_reports:
     venue: Acquisition Research Program
     date: 2021-05-10
     url: https://calhoun.nps.edu/handle/10945/68118
-    # John's summary, 2026-12-20. He approved moving "reliability" before the name.
     summary: >
-      This project created a dataset and employs it to study the reliability of
-      the Future Years Defense Program (FYDP), focusing on two sources of
-      uncertainty: differences in approach between military departments and
-      differences in volatility between those line items in the base budget and
-      those that include contingency operation spending.
+      This project builds a dataset to test how reliable the Pentagon's
+      five-year spending projections are. It compares the military departments
+      with one another, and base-budget items with those that include
+      contingency spending.
     abstract: >
       Discerning, negotiating, and communicating priorities are necessary tasks
       for the U.S. defense acquisition system to effectively implement its
@@ -351,11 +337,6 @@ datasets:
     tagline: A new dataset for naval warfare
     lead: "573 major naval engagements between 1649 and 1988, and 10,396 warships constructed between 1623 and 2006."
     cv_line: "Details information on 573 major naval engagements between 1649 and 1988 and 10,396 warships constructed between 1623 and 2006"
-    figures:
-      - { n: "573", label: naval battles }
-      - { n: "10,396", label: warships }
-      - { n: "43", label: wars and conflicts }
-      - { n: "1649–1988", label: years covered }
     availability: "NAVBATTLE is available on Harvard Dataverse as replication data for “Military Effectiveness and Naval Warfare.”"
     # Asterisks mark italics.
     description:
@@ -490,11 +471,11 @@ profiles:
   repec: https://authors.repec.org/pro/pse830/
   researchgate: https://www.researchgate.net/profile/John-Severini
   github: https://github.com/JohnSeverini
-  linkedin: https://www.linkedin.com/in/johnseverini/   # as in the CV; John confirmed 2026-12-20
-  x: https://x.com/John_Severini   # as in the PDF CV
+  linkedin: https://www.linkedin.com/in/johnseverini/
+  x: https://x.com/John_Severini
   bluesky: https://bsky.app/profile/johnseverini.bsky.social
   substack: https://substack.com/@johnseverini
-  letterboxd: https://letterboxd.com/JohnSeverini/   # added at John's request, 2026-12-19
+  letterboxd: https://letterboxd.com/JohnSeverini/
 
 # The images the site uses: the credit printed at the foot of the page, and where each came from.
 # In a credit, asterisks mark a title to be set in italics. `commons` names the Wikimedia Commons

@@ -19,6 +19,7 @@
       <ul class="cv">
         {% for e in education %}<li><b>{{ e.institution | t }}</b>. {{ e.degree | t }}, {{ e.year | string | replace("(Expected)", "(expected)") }}{% if e.dissertation %}
 
+          <p class="m">Fields: {{ person.fields | join(", ") | t }}</p>
           <p class="m">Dissertation: <i>{{ e.dissertation | years }}</i></p>
           <p class="m">Committee: {{ e.committee | t }}</p>{% endif %}</li>
         {% endfor %}

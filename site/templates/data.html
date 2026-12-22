@@ -10,17 +10,6 @@
 
       {% if ds.lead %}<p class="standfirst">{{ ds.lead | t }}</p>{% endif %}
 
-      {% if ds.figures %}
-      <section class="sect">
-        <h3>At a glance</h3>
-        <div class="figures">
-          {% for f in ds.figures %}<div><b>{{ f.n | t }}</b><span>{{ f.label | t }}</span></div>
-          {% endfor %}
-
-        </div>
-      </section>
-      {% endif %}
-
       <section class="sect">
         <h3>Get the data</h3>
         <div>

@@ -4,16 +4,16 @@
 #   python cv/build_cv.py --force    build it in any case
 #
 # It fills cv.tex.j2 from content/content.yaml, compiles the result with pdflatex, and puts the
-# PDF at content/files/cv.pdf, where the site build (site/build.py) picks it up. The layout is
-# John's own LaTeX from his Overleaf project; res.cls is his class file, unchanged. To change what
-# the CV says, edit content.yaml and run this, then the site build. To change how it looks, edit
-# cv.tex.j2.
+# PDF at content/files/cv.pdf, where the site build (site/build.py) picks it up. To change what the
+# CV says, edit content.yaml and run this, then the site build. To change how it looks, edit
+# cv.tex.j2, or res.cls, the LaTeX class it uses.
 #
 # Needs PyYAML and Jinja2 (see requirements.txt) and a LaTeX installation with pdflatex, such as
 # MiKTeX or TeX Live. pypdf, if installed, lets the build report the number of pages.
-# The date the CV last changed is kept in state.json and shown on the site's CV page. When nothing
-# in the CV has changed the PDF is left alone, because every compile gives a file that differs
-# in its hidden time stamp, and the repository should not gain a new copy for that.
+# The date the CV last changed is kept in state.json, shown on the site's CV page, and written into
+# the PDF's title. When nothing in the CV has changed the PDF is left alone, because every compile
+# gives a file that differs in its hidden time stamp, and the repository should not gain a new copy
+# for that.
 import datetime, hashlib, io, json, os, re, shutil, subprocess, sys
 
 import jinja2
@@ -108,18 +108,27 @@ env = jinja2.Environment(loader=jinja2.FileSystemLoader(HERE), autoescape=False,
                          block_start_string="<%", block_end_string="%>", variable_start_string="<<", variable_end_string=">>",
                          comment_start_string="<#", comment_end_string="#>")
 env.filters.update(x=x, u=u, with_paren=with_paren, fdate=fdate, preprints=preprints, note=note, under_institution=under_institution)
-tex = env.get_template("cv.tex.j2").render(D, person=D["person"], profiles=D["profiles"], teaching_by_year=teaching_by_year(),
-                                           site_url=site["base_url"] + "/", site_label=site["base_url"].split("//")[1])
+
+
+def fill(cv_date):
+    return env.get_template("cv.tex.j2").render(D, person=D["person"], profiles=D["profiles"], teaching_by_year=teaching_by_year(), cv_date=cv_date,
+                                                site_url=site["base_url"] + "/", site_label=site["base_url"].split("//")[1])
+
 
 # The CV is the filled template together with the class file. If neither has changed, stop here.
+# The date is left out of the comparison, or the CV would seem to change every day.
 TARGET = os.path.join(CONTENT, "files", "cv.pdf")
 STATE = os.path.join(HERE, "state.json")
 state = json.load(io.open(STATE, encoding="utf-8")) if os.path.isfile(STATE) else {}
-fingerprint = tex.replace("\r\n", "\n").encode("utf-8") + io.open(os.path.join(HERE, "res.cls"), "rb").read().replace(b"\r\n", b"\n")
+fingerprint = fill("").replace("\r\n", "\n").encode("utf-8") + io.open(os.path.join(HERE, "res.cls"), "rb").read().replace(b"\r\n", b"\n")
 digest = hashlib.sha1(fingerprint).hexdigest()       # the same on every machine, whatever its line endings
 if state.get("hash") == digest and os.path.isfile(TARGET) and "--force" not in sys.argv[1:]:
     print("The CV has not changed since %s. %s was left as it is." % (state["date"], os.path.relpath(TARGET, os.getcwd())))
     sys.exit(0)
+
+changed = state.get("hash") != digest
+cv_date = datetime.date.today() if changed else datetime.date.fromisoformat(state["date"])
+tex = fill(fdate(cv_date))
 
 if os.path.isdir(BUILD):
     shutil.rmtree(BUILD)
@@ -149,8 +158,8 @@ os.makedirs(os.path.dirname(TARGET), exist_ok=True)
 shutil.copy(pdf, TARGET)
 
 # The date changes only when the CV's content does.
-if state.get("hash") != digest:
-    state = {"hash": digest, "date": datetime.date.today().isoformat()}
+if changed:
+    state = {"hash": digest, "date": cv_date.isoformat()}
     io.open(STATE, "w", encoding="utf-8", newline="\n").write(json.dumps(state, indent=1) + "\n")
 
 try:

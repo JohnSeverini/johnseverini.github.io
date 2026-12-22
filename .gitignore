@@ -5,8 +5,7 @@
 
 /brownbag/
 
-# Private working folder: design experiments, notes, and the archive of images considered.
-# Never deployed. The underscore also makes Quarto skip it.
+# Working files. Not part of the site.
 /_lab/
 
 # Scratch folders the builds write. The published copy of the site is docs/.

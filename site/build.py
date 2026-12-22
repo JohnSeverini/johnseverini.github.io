@@ -267,7 +267,7 @@ def thumb(name, cls, credit=True):
 
 # ---------- prepared lists ----------
 def teaching():
-    """Courses grouped by year, and by whether John taught or assisted."""
+    """Courses grouped by year, and by role: instructor or teaching assistant."""
     inst = t(D["teaching"]["institution"])
     groups, ta_names, ta_years, own = {}, [], [], []
     for c in D["teaching"]["courses"]:
@@ -375,10 +375,11 @@ text = re.sub(r'(href|src)="(?!https?:|mailto:|/|#)', r'\1="/', text)
 write("404.html", text)
 
 # old addresses
-redirects = []
+redirects, retired = [], set()       # retired: addresses whose redirect has run its course
 for r in site.get("redirects", []):
     if r.get("remove_after") and TODAY > r["remove_after"]:
-        print("NOTE  the redirect from %s passed its removal date (%s) and was not written. Delete it from site.yaml." % (r["from"], r["remove_after"]))
+        print("NOTE  the redirect from %s ended on %s, so that address is now retired. You can delete it from redirects and published_addresses in site.yaml." % (r["from"], r["remove_after"]))
+        retired.add(r["from"])
         continue
     write(r["from"], env.get_template("redirect.html").render(site=site, target=r["to"], canonical=site["base_url"] + "/" + r["to"].split("#")[0]))
     redirects.append(r)
@@ -488,7 +489,7 @@ for loc, _d in entries:
 
 # Addresses the site has published must keep working, as a page or as a redirect.
 for a in site.get("published_addresses", []):
-    if address(a) not in after:
+    if address(a) not in after and address(a) not in retired:
         problems.append("the address %s has been public, and nothing would be there after this build. Add a redirect for it in site.yaml" % a)
 
 # The kept files: each must be there, none may clash with a new file, and a kept page must find what it loads.
@@ -509,7 +510,7 @@ for f in sorted(kept_files):
             target = address(u)
         else:       # an address relative to the page's own folder
             target = os.path.normpath(os.path.join(os.path.dirname(f), address(u))).replace("\\", "/")
-        if target.startswith("..") or target not in after:
+        if target.startswith("..") or (target not in after and target not in retired):
             problems.append("%s asks for %s, which would not be in the site" % (f, u))
 
 # Images no page uses do not belong in the repository.

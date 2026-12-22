@@ -9,7 +9,7 @@ twitter: "@john_severini"
 # wide, so this must be a wide image, about 1200 by 630. The earlier site named the portrait,
 # and a wide card cut the face out of it.
 preview_image: motte-la-rochelle-preview.jpg
-preview_alt: "Cardinal Richelieu in a red cape and armour stands on a sea wall of timber piles, watching warships burn in a green sea."
+preview_alt: "Cardinal Richelieu in a red cape and armor stands on a sea wall of timber piles, watching warships burn in a green sea."
 # The photograph on the About page. The data that search engines read names it as the picture
 # of the person, now that link previews show the painting.
 portrait: headshot.jpg
@@ -36,13 +36,13 @@ pages:
       image: motte-la-rochelle.jpg
       srcset: [[motte-la-rochelle-1000.jpg, 1000], [motte-la-rochelle-1600.jpg, 1600], [motte-la-rochelle.jpg, 2400]]
       pos: "74% 62%"
-      alt: "Cardinal Richelieu in a red cape and armour stands on a sea wall of timber piles, watching warships burn in a green sea."
+      alt: "Cardinal Richelieu in a red cape and armor stands on a sea wall of timber piles, watching warships burn in a green sea."
       credit: "Henri-Paul Motte, *Richelieu at the Siege of La Rochelle*, 1881. Musée d'Orbigny-Bernon, La Rochelle."
     # alt text for the pictures beside the research on the homepage
     plate_alt:
       charles-ausburne-1943.jpg: "A black-and-white photograph of a destroyer steaming at speed across calm water, with hills on the horizon."
       jevons-coal-question-detail.jpg: "A printed chart from 1906 in which two curves of British coal output rise steeply and run off the top of the grid."
-      van-de-velde-royal-prince.jpg: "Dutch and English warships under grey cloud. The English flagship Royal Prince, aground, strikes her colours."
+      van-de-velde-royal-prince.jpg: "Dutch and English warships under gray cloud. The English flagship Royal Prince, aground, strikes her colors."
     plate_pos:
       charles-ausburne-1943.jpg: "50% 58%"
       jevons-coal-question-detail.jpg: "50% 60%"
@@ -71,7 +71,7 @@ pages:
       image: nevinson-returning-to-the-trenches.jpg
       srcset: [[nevinson-returning-to-the-trenches-1000.jpg, 1000], [nevinson-returning-to-the-trenches-1600.jpg, 1600], [nevinson-returning-to-the-trenches.jpg, 2400]]
       pos: "50% 20%"
-      alt: "Detail of a painting: French soldiers marching with rifles and packs, drawn in angular planes of blue, grey and red."
+      alt: "Detail of a painting: French soldiers marching with rifles and packs, drawn in angular planes of blue, gray and red."
       credit: "C. R. W. Nevinson, *Returning to the Trenches* (detail), 1914. National Gallery of Canada, Ottawa."
 
   data:
@@ -96,7 +96,7 @@ pages:
       image: gris-still-life-newspaper.jpg
       srcset: [[gris-still-life-newspaper-1000.jpg, 1000], [gris-still-life-newspaper-1600.jpg, 1600], [gris-still-life-newspaper.jpg, 2400]]
       pos: "50% 66%"
-      alt: "Detail of a painting: a Cubist still life in greys and black with a folded newspaper, a glass and a lemon."
+      alt: "Detail of a painting: a Cubist still life in grays and black with a folded newspaper, a glass and a lemon."
       credit: "Juan Gris, *Still Life with Newspaper* (detail), 1916. The Phillips Collection, Washington, DC."
 
   about:
@@ -112,7 +112,7 @@ pages:
       credit: "George Cooke, *City of Washington from Beyond the Navy Yard* (detail), 1833. White House Collection, White House Historical Association."
 
 # Old addresses that now lead somewhere else. Each becomes a small file that forwards the visitor.
-# The build stops writing a redirect after its remove_after date.
+# After its remove_after date the build stops writing a redirect and stops requiring its address.
 redirects:
   - { from: contact.html, to: "about.html#contact", remove_after: 2027-12-31 }
   - { from: policy-writing.html, to: public-writing.html, remove_after: 2027-12-31 }
@@ -122,7 +122,7 @@ publish_to: ../docs
 
 # Files in that folder which this build does not make and never changes or removes.
 keep:
-  - brownbag            # the guide built with Quarto; listed in the sitemap, linked from nowhere
+  - brownbag            # a guide built with Quarto
   - site_libs           # scripts and styles the guide loads
   - styles.css          # the earlier site's stylesheet, which the guide loads
   - search.json         # the guide's search index
@@ -131,12 +131,12 @@ keep:
 # The guide asks for its icon at this address. The build puts the site icon there.
 legacy_icon: images/js.png
 
-# Pages in the sitemap that this build does not make, each with the date it last changed.
-sitemap_extra:
-  - { path: brownbag/index.html, lastmod: "2026-03-12T13:47:13.595Z" }
+# Pages this build does not make that belong in the sitemap, as { path: ..., lastmod: "..." }.
+# The guide is left out while no page links to it.
+sitemap_extra: []
 
 # Every address the site has published. After each build, each must still lead to a page or a
-# redirect, or the build stops. When a redirect is retired, remove its address here too.
+# redirect, or the build stops. An address whose redirect has expired is excused.
 published_addresses:
   - index.html
   - about.html
@@ -148,7 +148,7 @@ published_addresses:
   - policy-writing.html
   - brownbag/index.html
 
-# How each profile in content.yaml is labelled, and where it appears.
+# How each profile in content.yaml is labeled, and where it appears.
 profiles:
   footer: [georgetown360, google_scholar, orcid, ssrn, philpapers, repec, researchgate, github, linkedin, bluesky, x, substack, letterboxd]
   academic: [google_scholar, orcid, ssrn, philpapers, repec, researchgate]

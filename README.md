@@ -17,7 +17,7 @@ If a check fails, the build says what is wrong in plain words and leaves `docs/`
 2. Run `python cv/build_cv.py`, then `python site/build.py`.
 3. Commit and push.
 
-The first command compiles the PDF with LaTeX. The second puts the PDF on the site and updates the date on the CV page.
+The first command compiles the PDF with LaTeX and writes the date into its title. The second puts the PDF on the site and updates the date on the CV page. The PDF's address stays the same from one version to the next.
 
 ## What is where
 
@@ -39,9 +39,9 @@ The first command compiles the PDF with LaTeX. The second puts the PDF on the si
 
 ## Removing or renaming a page
 
-Every address the site has published is listed under `published_addresses` in `site/site.yaml`. The build stops if one of them would lead nowhere. To retire a page, add a redirect for it under `redirects` in the same file.
+Every address the site has published is listed under `published_addresses` in `site/site.yaml`. The build stops if one of them would lead nowhere. To retire a page, add a redirect for it under `redirects` in the same file. A redirect can carry a `remove_after` date. After that date the build drops the redirect and no longer requires the address.
 
-## The brownbag guide
+## The Quarto guide
 
 `docs/brownbag/` is a guide built with Quarto. Its source is the folder `brownbag/`, which is not in this repository. The site build never changes the guide or the files it loads. They are listed under `keep` in `site/site.yaml`.
 
@@ -49,7 +49,7 @@ To update the guide:
 
 1. Run `quarto render`. The output goes to `_quarto_out/`, never to `docs/`.
 2. Copy `_quarto_out/brownbag/`, `_quarto_out/site_libs/`, `_quarto_out/styles.css` and `_quarto_out/search.json` over the same names in `docs/`.
-3. Set the guide's new date under `sitemap_extra` in `site/site.yaml`.
+3. If a page of the site links to the guide, list it under `sitemap_extra` in `site/site.yaml`, with its date.
 4. Run `python site/build.py`. It checks that the guide finds every file it loads.
 
 ## Setup

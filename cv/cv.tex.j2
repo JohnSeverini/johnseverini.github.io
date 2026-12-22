@@ -1,5 +1,4 @@
 <# The CV. build_cv.py fills this from content/content.yaml and compiles it.
-   The layout is John's own, taken from his Overleaf project (kept in overleaf-original/).
    In this file << >> prints a value and <% %> holds a loop or a condition. The filter |x makes text
    safe for LaTeX and |u does the same for a web address. #>
 \documentclass[margin,line,pifont,palatino,courier,10pt]{res}
@@ -11,6 +10,8 @@
 \definecolor{sectiontitles}{rgb}{0.5, 0.05, 0.05}
 \usepackage[colorlinks = true,
         urlcolor  = DarkBlue]{hyperref}
+% What a PDF reader or a browser tab shows. The CV itself prints no date.
+\hypersetup{pdftitle={<< person.name | x >> - Curriculum Vitae - << cv_date >>}, pdfauthor={<< person.name | x >>}}
 \usepackage[utf8]{inputenc}
 \usepackage{etaremune}
 \renewcommand{\labelenumi}{[\theenumi]}
@@ -98,6 +99,7 @@
     \item[] << e.degree | x >>, << e.year | x >>
 <% if e.dissertation %>
         \begin{list2}
+        \item[] Fields: << person.fields | join(", ") | x >>
         \item[] Dissertation: \textit{<< e.dissertation | x >>}
         \item[] Committee: << e.committee | x >>
         \end{list2}
