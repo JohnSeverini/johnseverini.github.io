@@ -360,7 +360,7 @@ for key, page in site["pages"].items():
     if key == "cv":
         page["sub"] = "Updated " + fdate(CV_DATE)
     canonical = site["base_url"] + "/" + ("" if key == "index" else key + ".html")
-    text = render(page["template"], key, page, canonical, home_href="index.html")
+    text = render(page["template"], key, page, canonical, home_href="./")     # "./" keeps index.html out of the address bar
     write(key + ".html", text)
     digest = hashlib.sha1(text.encode("utf-8")).hexdigest()
     if stamps.get(key, {}).get("hash") != digest:
@@ -443,6 +443,8 @@ def address(loc):
 def resolves(url, page):
     """True if a link inside the site leads to a file, and to a section of it if one is named."""
     path, _, frag = url.lstrip("/").partition("#")
+    if path == "./":        # the homepage, by its folder
+        path = "index.html"
     if path == "":
         path = "index.html" if url.startswith("/") else page
     if path.endswith("/"):

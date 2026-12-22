@@ -17,7 +17,7 @@
     <section class="sect">
       <h2>Education</h2>
       <ul class="cv">
-        {% for e in education %}<li><b>{{ e.institution | t }}</b>. {{ e.degree | t }}, {{ e.year | string | replace("(Expected)", "(expected)") }}{% if e.dissertation %}
+        {% for e in education %}<li><b>{{ e.institution | t }}</b>. {% if e.site_degree %}{{ e.site_degree | t }}{% else %}{{ e.degree | t }}, {{ e.year }}{% endif %}{% if e.dissertation %}
 
           <p class="m">Fields: {{ person.fields | join(", ") | t }}</p>
           <p class="m">Dissertation: <i>{{ e.dissertation | years }}</i></p>

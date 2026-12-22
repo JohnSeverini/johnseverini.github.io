@@ -14,7 +14,7 @@
   <div class="wrap">
     {% if page.show_dissertation %}
     <section class="thesis" aria-label="Dissertation">
-      <p class="where">Dissertation &middot; Expected {{ person.phd_expected }}</p>
+      <p class="where">Dissertation</p>
       <h2><a href="research.html#dissertation">{{ phd.dissertation | replace(" – ", "–") | t }}</a></h2>
       <p class="q">{{ phd.dissertation_abstract | first_sentence | t }}</p>
     </section>

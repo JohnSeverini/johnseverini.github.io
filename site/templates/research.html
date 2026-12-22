@@ -14,7 +14,7 @@
     <section class="sect marked" id="dissertation" style="--tone: var(--umber)">
       <h2>Dissertation</h2>
       <div class="items">
-        {{ item([("yr", person.phd_expected), ("venue", "Expected"), ("when", phd.institution)], phd.dissertation | replace(" – ", "–"), meta="Committee: " ~ (phd.committee | t), abstract=phd.dissertation_abstract) }}
+        {{ item([("venue", phd.institution)], phd.dissertation | replace(" – ", "–"), meta="Committee: " ~ (phd.committee | t), abstract=phd.dissertation_abstract) }}
       </div>
     </section>
 

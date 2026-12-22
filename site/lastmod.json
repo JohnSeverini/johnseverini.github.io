@@ -1,26 +1,26 @@
 {
  "about": {
   "date": "2026-12-22",
-  "hash": "3d0f3a033bd348d0cdd10718f5f3b8c8821c7dd6"
+  "hash": "c56bf570afa14254b8d5e37307d6d45e80076989"
  },
  "cv": {
   "date": "2026-12-22",
-  "hash": "8ef0ad71a7a004b07ddfc7c61fe866b75cd45984"
+  "hash": "d756debed95131f9d6865bb500caadbcddc0d3fd"
  },
  "data": {
   "date": "2026-12-22",
-  "hash": "57e58cd496b39f3f58a7ca44ca2d16974b9fe971"
+  "hash": "e52ea0653258ee998d4f4d4c8130ce267f37890b"
  },
  "index": {
   "date": "2026-12-22",
-  "hash": "a80dcaeedc7a742a6d05d7f83aa41ef062101b18"
+  "hash": "99ac0ed4b9d24901e5781b4007565f9972c73349"
  },
  "public-writing": {
   "date": "2026-12-22",
-  "hash": "695ec1e37812e22e788357525072a9dde76041f6"
+  "hash": "66fc7dd7ce5a6ef779e3ea28cc2b3871ce8cbaa9"
  },
  "research": {
   "date": "2026-12-22",
-  "hash": "778d490cd450b9c12f0758faaef4422fe0760d48"
+  "hash": "407a3689b9cadaa19385434be6e15a0bf8d6a771"
  }
 }

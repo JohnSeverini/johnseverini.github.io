@@ -8,7 +8,6 @@ person:
   role: PhD Candidate
   department: Department of Government
   institution: Georgetown University
-  phd_expected: 2027
   location: Washington, DC
   email: jcs386@georgetown.edu
   office:
@@ -47,7 +46,8 @@ positions:
 education:
   - institution: Georgetown University
     degree: Ph.D., Government
-    year: 2027 (Expected)
+    year: 2027 (Expected)        # printed on the PDF CV only
+    site_degree: Ph.D. candidate, Government   # what the website prints instead; delete once the degree is awarded
     dissertation: "Wealth into Power: War, Private Enterprise, and the European State, 1650 – 1815"
     committee: Daniel Nexon (chair), Kathleen McNamara, Abraham Newman
     # The prospectus abstract.

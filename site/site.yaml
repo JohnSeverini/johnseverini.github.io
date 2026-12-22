@@ -29,8 +29,8 @@ pages:
     template: home.html
     title: "John Severini"
     description: "{role} at {institution} studying {fields}."
-    # One line on the dissertation under the opening image: its title, the expected year and the
-    # question it asks, linked to the Research page. Set to false to remove it.
+    # One line on the dissertation under the opening image: its title and the question it asks,
+    # linked to the Research page. Set to false to remove it.
     show_dissertation: true
     hero:
       image: motte-la-rochelle.jpg
