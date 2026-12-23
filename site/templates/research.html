@@ -6,7 +6,7 @@
       <h2>Peer-reviewed articles</h2>
       <div class="items">
         {% for a in articles %}
-        {{ item([("yr", a.year), ("venue", a.venue)], a.title, a.url, meta=[a.coauthors | with_, (a.citation | t) if a.citation else ""] | select | join(" &middot; "), summary=a.summary, links=a | paper_links, abstract=a.abstract, image=a.image, cover=a.cover) }}
+        {{ item([("yr", a.year), ("venue", a.venue), ("when", a.citation)], a.title, a.url, meta=a.coauthors | with_, summary=a.summary, links=a | paper_links, abstract=a.abstract, image=a.image, cover=a.cover) }}
         {% endfor %}
       </div>
     </section>
